@@ -1,0 +1,61 @@
+"""`check.py` refuses each kind of broken page: `python3 -m unittest discover .github`."""
+import tempfile
+import unittest
+from pathlib import Path
+
+from check import check
+
+
+def page(lang: str, other: str, body: str = "<h2 id='a'>A</h2>") -> str:
+    return (
+        f"<!doctype html><html lang='{lang}'><head><title>T</title></head>"
+        f"<body><a href='{other}'>x</a>{body}</body></html>"
+    )
+
+
+class Check(unittest.TestCase):
+    def problems(self, fr: str | None = None, en: str | None = "", css: str = "") -> str:
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "en").mkdir()
+            (root / "index.html").write_text(fr or page("fr", "en/"), encoding="utf-8")
+            if en is not None:
+                (root / "en/index.html").write_text(en or page("en", "../"), encoding="utf-8")
+            (root / "site.css").write_text(css, encoding="utf-8")
+            return "\n".join(check(root))
+
+    def test_two_sound_pages_pass(self):
+        self.assertEqual(self.problems(), "")
+        self.assertEqual(self.problems(page("fr", "en/?from=home#a")), "")
+
+    def test_each_broken_page_is_refused(self):
+        sound = "<h2 id='a'>A</h2>"
+        for body, said in {
+            sound + "<p><b>x</p>": "</p> closes <b>",
+            sound + "<div>": "closes <div>",
+            sound + "<i id='a'></i>": "`a` is there twice",
+            sound + "<img src='/index.html'>": "no `alt`",
+            sound + "<a href='guide/'>x</a>": "`guide/` leads to no file",
+            sound + "<a href='en/#b'>x</a>": "no `b` on that page",
+            sound + "<a href='../../x'>x</a>": "leads to no file",
+            sound + "<script src='https://example.com/x.js'></script>": "from another site",
+            sound + "<h2>B</h2>": "not as many sections",
+        }.items():
+            with self.subTest(said=said):
+                self.assertIn(said, self.problems(page("fr", "en/", body)))
+
+    def test_a_page_in_one_language_only_is_refused(self):
+        self.assertIn("not there in the other language", self.problems(en=None))
+
+    def test_a_page_in_the_wrong_language_is_refused(self):
+        self.assertIn("its language is `fr`", self.problems(en=page("fr", "../")))
+
+    def test_a_page_that_does_not_link_to_the_other_is_refused(self):
+        self.assertIn("does not link to", self.problems(page("fr", "#a")))
+
+    def test_a_style_that_loads_from_another_site_is_refused(self):
+        self.assertIn("from another site", self.problems(css="body { background: url(https://example.com/x.png) }"))
+
+
+if __name__ == "__main__":
+    unittest.main()
