@@ -14,17 +14,19 @@ def page(lang: str, other: str, body: str = "<h2 id='a'>A</h2>") -> str:
 
 
 class Check(unittest.TestCase):
-    def problems(self, fr: str | None = None, en: str | None = "") -> str:
+    def problems(self, fr: str | None = None, en: str | None = "", css: str = "") -> str:
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             (root / "en").mkdir()
-            (root / "index.html").write_text(fr or page("fr", "en/"))
+            (root / "index.html").write_text(fr or page("fr", "en/"), encoding="utf-8")
             if en is not None:
-                (root / "en/index.html").write_text(en or page("en", "../"))
+                (root / "en/index.html").write_text(en or page("en", "../"), encoding="utf-8")
+            (root / "site.css").write_text(css, encoding="utf-8")
             return "\n".join(check(root))
 
     def test_two_sound_pages_pass(self):
         self.assertEqual(self.problems(), "")
+        self.assertEqual(self.problems(page("fr", "en/?from=home#a")), "")
 
     def test_each_broken_page_is_refused(self):
         sound = "<h2 id='a'>A</h2>"
@@ -50,6 +52,9 @@ class Check(unittest.TestCase):
 
     def test_a_page_that_does_not_link_to_the_other_is_refused(self):
         self.assertIn("does not link to", self.problems(page("fr", "#a")))
+
+    def test_a_style_that_loads_from_another_site_is_refused(self):
+        self.assertIn("from another site", self.problems(css="body { background: url(https://example.com/x.png) }"))
 
 
 if __name__ == "__main__":

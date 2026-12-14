@@ -104,6 +104,7 @@ def check(root: Path) -> list[str]:
             if re.match(r"([a-z][a-z0-9+.-]*:|//)", link, re.I):
                 continue
             path, anchor = urldefrag(unquote(link))
+            path = path.partition("?")[0]
             file = (root / name) if not path else file_of(root, name, path).resolve()
             if not file.is_file() or root not in file.parents:
                 found.append(f"`{link}` leads to no file of the site")
@@ -121,6 +122,9 @@ def check(root: Path) -> list[str]:
             if page.tags.count("h2") != pages[other].tags.count("h2"):
                 found.append(f"has not as many sections as `{other}`")
         problems += [f"{name}: {problem}" for problem in found]
+    for style in sorted(root.rglob("*.css")):
+        for link in re.findall(r"(?:url\(|@import)\s*[\"']?((?:https?:)?//[^\s\"')]+)", style.read_text(encoding="utf-8")):
+            problems.append(f"{style.relative_to(root)}: loads {link} from another site")
     return problems
 
 
