@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Folioneer — télécharger l'alpha</title>
+<meta name="description" content="Suivez votre portefeuille sur votre ordinateur : vos données y restent, sans compte à créer. Version alpha pour Windows et Linux.">
+<link rel="alternate" hreflang="en" href="en/">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="site.css">
+<script src="downloads.js" defer></script>
+</head>
+<body>
+<header>
+  <span class="brand"><img src="icon.png" alt="">Folioneer</span>
+  <a href="en/" lang="en" hreflang="en">English</a>
+</header>
+<main>
+  <h1>Suivez votre portefeuille sur votre ordinateur</h1>
+  <p class="lead">Folioneer garde vos comptes, vos positions, leur prix de revient et leur performance. Vos données restent sur votre ordinateur, et il n'y a aucun compte à créer.</p>
+  <div class="note"><p><strong>C'est une version alpha</strong>, pour l'essayer tôt : elle peut contenir des erreurs. Enregistrez une sauvegarde (Paramètres › Vos données) avant d'y saisir un vrai historique, puis régulièrement.</p></div>
+
+  <h2 id="telecharger">Télécharger</h2>
+  <ul class="downloads">
+    <li><a id="download-windows" href="https://github.com/folioneer/folioneer/releases/latest"><strong>Windows</strong><span>Windows 10 ou 11, 64 bits<span data-size></span></span></a></li>
+    <li><a id="download-deb" href="https://github.com/folioneer/folioneer/releases/latest"><strong>Linux, paquet .deb</strong><span>Ubuntu, Debian<span data-size></span></span></a></li>
+    <li><a id="download-appimage" href="https://github.com/folioneer/folioneer/releases/latest"><strong>Linux, AppImage</strong><span>Les autres distributions<span data-size></span></span></a></li>
+  </ul>
+  <p class="small"><span id="latest">La dernière version</span> · Linux : Ubuntu 24.04 ou une distribution aussi récente · Il n'y a pas encore de version pour macOS.</p>
+
+  <h2 id="windows">Installer sur Windows</h2>
+  <ol>
+    <li>Ouvrez le fichier téléchargé.</li>
+    <li>Windows affiche « Windows a protégé votre ordinateur » : il ne connaît pas encore Folioneer, dont l'installateur n'est pas signé. Cliquez sur <strong>Informations complémentaires</strong>, puis sur <strong>Exécuter quand même</strong>.</li>
+    <li>Suivez l'installateur (il est en anglais), puis ouvrez Folioneer depuis le menu Démarrer.</li>
+  </ol>
+  <figure>
+    <div class="steps" role="img" aria-label="L'avertissement de Windows : d'abord le lien Informations complémentaires, puis le bouton Exécuter quand même.">
+      <div class="warning"><b>Windows a protégé votre ordinateur</b><p>Microsoft Defender SmartScreen a empêché le démarrage d'une application non reconnue.</p><p><span class="more mark">Informations complémentaires</span></p><div class="buttons"><span>Ne pas exécuter</span></div></div>
+      <div class="warning"><b>Windows a protégé votre ordinateur</b><p>Application : Folioneer_x64-setup.exe<br>Éditeur : Éditeur inconnu</p><div class="buttons"><span class="mark">Exécuter quand même</span><span>Ne pas exécuter</span></div></div>
+    </div>
+    <figcaption>Illustration : les deux étapes de l'avertissement. Ne le passez que pour un fichier téléchargé depuis cette page.</figcaption>
+  </figure>
+
+  <h2 id="linux">Installer sur Linux</h2>
+  <h3>Avec le paquet .deb (Ubuntu, Debian)</h3>
+  <p>Ouvrez un terminal dans le dossier du fichier téléchargé, puis :</p>
+  <p><code>sudo apt install ./Folioneer_*_amd64.deb</code></p>
+  <p>Folioneer apparaît ensuite parmi vos applications.</p>
+  <h3>Avec l'AppImage</h3>
+  <p>Rien ne s'installe. Autorisez le fichier à s'exécuter (clic droit › Propriétés › Exécuter comme un programme), puis ouvrez-le. Dans un terminal :</p>
+  <p><code>chmod +x Folioneer_*_amd64.AppImage &amp;&amp; ./Folioneer_*_amd64.AppImage</code></p>
+
+  <h2 id="precedentes">Les versions précédentes</h2>
+  <p>Si une nouvelle version vous pose problème, vous pouvez remettre la précédente par-dessus. <strong>Ne désinstallez pas Folioneer avant.</strong></p>
+  <ul>
+    <li><strong>Windows</strong> : l'installateur dit qu'une version plus récente est déjà installée. Choisissez <strong lang="en">Do not uninstall</strong> (ne pas désinstaller).</li>
+    <li><strong>Paquet .deb</strong> : la même commande que pour l'installer ; confirmez le retour à une version antérieure.</li>
+    <li><strong>AppImage</strong> : ouvrez simplement l'autre fichier.</li>
+  </ul>
+  <p>Une version peut changer la forme de vos données. La précédente ne peut alors plus les lire : elle ne s'ouvre pas, et ne les modifie pas.</p>
+  <div class="table" id="previous-table" hidden>
+    <table><thead><tr><th scope="col">Version</th><th scope="col">Date</th><th scope="col">Fichiers</th></tr></thead><tbody id="previous-rows"></tbody></table>
+  </div>
+  <p><a href="https://github.com/folioneer/folioneer/releases">Toutes les versions et ce qui a changé</a></p>
+
+  <h2 id="avis">Votre avis</h2>
+  <p>Un problème, une question, une idée : écrivez à <a href="mailto:contact@folioneer.com">contact@folioneer.com</a>.</p>
+</main>
+<footer>
+  <h2 id="mentions">Mentions légales</h2>
+  <p>Ce site est édité à titre non professionnel. Contact : <a href="mailto:contact@folioneer.com">contact@folioneer.com</a>.</p>
+  <p>Hébergeur : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
+  <p>Ce site ne dépose aucun cookie et ne mesure pas votre visite. Les pages, la liste des versions et les fichiers viennent de GitHub, qui reçoit votre adresse IP : <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement">sa politique de confidentialité</a>.</p>
+  <p>Folioneer est un logiciel libre, sous licence AGPL-3.0 ou ultérieure : <a href="https://github.com/folioneer/folioneer">son code source</a>.</p>
+</footer>
+</body>
+</html>
