@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Folioneer — getting started</title>
+<meta name="description" content="Install Folioneer, enter your positions, get prices, save a backup, and what to do when an update goes wrong.">
+<link rel="alternate" hreflang="fr" href="../guide.html">
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="./"><img src="../icon.png" alt="">Folioneer</a>
+  <a href="../guide.html" lang="fr" hreflang="fr">Français</a>
+</header>
+<main>
+<h1>Getting started with Folioneer</h1>
+  <p class="lead">From the installation to your first backup. The screens show invented data.</p>
+
+  <h2 id="install">Install</h2>
+  <p>Download Folioneer and follow the steps for your system: <a href="./#windows">Windows</a> or <a href="./#linux">Linux</a>.</p>
+
+  <h2 id="welcome">The welcome and the demo</h2>
+  <figure><img class="shot" src="guide/welcome.png" width="900" height="620" loading="lazy" alt="The welcome screen: start my portfolio, or skip."></figure>
+  <ul>
+    <li><strong>Start my portfolio</strong> asks for three settings, which you can change later, then opens the <strong>First steps</strong>.</li>
+    <li><strong>Explore the demo</strong>, in the Settings, opens an invented, read-only portfolio; your own stays as it is. It exists for a French portfolio only, for now. To get out of it: <strong>Leave the demo</strong>, at the top of the window.</li>
+  </ul>
+  <figure><img class="shot" src="guide/first-steps.png" width="900" height="690" loading="lazy" alt="The first steps: create an account, bring your holdings in, get prices, make a backup."></figure>
+  <p>Follow them in order: each one ticks itself. Begin with <strong>Create an account</strong>.</p>
+
+  <h2 id="holdings">Enter today's positions</h2>
+  <p>This is the quickest: no need to find your whole history.</p>
+  <ol>
+    <li>First create each security you hold: menu <strong>Assets</strong>, button <strong>+</strong>, then search for it by its name, its ticker or its ISIN.</li>
+    <li>In the First steps, click <strong>Enter today's positions</strong>.</li>
+    <li>Choose the security, then give the quantity and the <strong>total cost</strong>: what you paid in all, not what it is worth today.</li>
+  </ol>
+  <figure><img class="shot" src="guide/opening-balance.png" width="900" height="660" loading="lazy" alt="The Add a position window: account, asset, date, quantity and total cost."></figure>
+  <p>Later purchases and sales are then recorded one by one. A position created this way has no history before its date.</p>
+
+  <h2 id="import">Import a CSV file</h2>
+  <p>If your broker offers a CSV export of your operations:</p>
+  <ol>
+    <li>Open the account, then click <strong>Import a file</strong>.</li>
+    <li>For a broker's first file, say what each column holds and what each operation is. This mapper is kept for the next times.</li>
+    <li>Check the preview: nothing is recorded until you confirm. An unknown asset is created, or matched to one of yours, there.</li>
+  </ol>
+  <figure><img class="shot" src="guide/import.png" width="900" height="420" loading="lazy" alt="The import window: choose a CSV file from your broker."></figure>
+  <p>Importing the same file twice does not record the same rows twice.</p>
+
+  <h2 id="prices">Get prices</h2>
+  <p>Prices are off at first: Folioneer contacts no source until you choose one, in <strong>Settings › Prices</strong>.</p>
+  <figure><img class="shot" src="guide/prices.png" width="640" height="290" loading="lazy" alt="The choice of the price source and the notice to accept."></figure>
+  <p>You can also type your prices yourself, on each position of an account.</p>
+
+  <h2 id="backup">Save a backup</h2>
+  <p>In <strong>Settings › Your data</strong>, click <strong>Save a backup…</strong> and choose a folder, on a USB key or another disk if you can. Do it again regularly.</p>
+  <figure><img class="shot" src="guide/backup.png" width="640" height="330" loading="lazy" alt="The Backup section: save a backup, restore a file, and the copies kept on this computer."></figure>
+  <p>This file holds your whole portfolio and is not encrypted: keep it somewhere safe. <strong>Restore a file…</strong> puts it back, on this computer or another.</p>
+
+  <h2 id="problem">Report a problem</h2>
+  <p>In the menu, click <strong>Report a problem</strong> and write what happened.</p>
+  <figure><img class="shot" src="guide/report.png" width="900" height="760" loading="lazy" alt="The Report a problem window: your text, what is added to it, and the email services offered."></figure>
+  <p>You see all that is added; names and amounts are masked. Nothing leaves by itself: your email opens, and you are the one who sends it.</p>
+
+  <h2 id="update">An update went wrong</h2>
+  <div class="note"><p><strong>Do not uninstall Folioneer.</strong> If you do anyway, never tick the box that offers to delete the application data: your portfolio and its copies may be erased.</p></div>
+  <ul>
+    <li><strong>The installation stopped, or Folioneer is gone</strong>: <a href="./#download">download it</a> and run the installation again. Your portfolio is not in the program's folder.</li>
+    <li><strong>The new version could not update your portfolio</strong>: it is untouched. Folioneer puts the previous version back by itself; if it cannot, or with the .deb package, it says which one to install.</li>
+    <li><strong>The new version opens, but something is wrong</strong>: save a backup, then <a href="./#previous">install the previous version over it</a>. If it can no longer read your portfolio, it offers to restore the copy made before the update. What you recorded since that copy will not be in it.</li>
+  </ul>
+  <p>In every case, <a href="#problem">tell us what happened</a>.</p>
+</main>
+<footer>
+  <p><a href="./">Download Folioneer</a> · <a href="./#legal">Legal notices</a></p>
+</footer>
+</body>
+</html>
