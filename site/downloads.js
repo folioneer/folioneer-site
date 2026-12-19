@@ -34,6 +34,8 @@ async function show() {
     const button = document.getElementById(`download-${kind}`);
     button.href = file.browser_download_url;
     button.querySelector("[data-size]").textContent = ` · ${megabytes(file.size)}`;
+    // The exact name: `Folioneer_*` would take in every version kept in the folder.
+    for (const name of document.querySelectorAll(`[data-file="${kind}"]`)) name.textContent = file.name;
   }
   const current = document.getElementById("latest");
   current.textContent = `Version ${version(latest)} · ${day(latest.published_at)}`;

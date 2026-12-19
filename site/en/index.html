@@ -77,11 +77,11 @@
   <h2 id="linux">Install on Linux</h2>
   <h3>With the .deb package (Ubuntu, Debian)</h3>
   <p>Open a terminal in the folder of the file you downloaded, then:</p>
-  <p><code>sudo apt install ./Folioneer_*_amd64.deb</code></p>
+  <p><code>sudo apt install ./<span data-file="deb">Folioneer_*_amd64.deb</span></code></p>
   <p>Folioneer is then among your applications.</p>
   <h3>With the AppImage</h3>
   <p>Nothing is installed. Allow the file to run (right click › Properties › Executable as Program), then open it. In a terminal:</p>
-  <p><code>chmod +x Folioneer_*_amd64.AppImage &amp;&amp; ./Folioneer_*_amd64.AppImage</code></p>
+  <p><code>chmod +x <span data-file="appimage">Folioneer_*_amd64.AppImage</span> &amp;&amp; ./<span data-file="appimage">Folioneer_*_amd64.AppImage</span></code></p>
 
   <h2 id="start">Getting started</h2>
   <p><a href="guide.html">The getting-started guide</a>: your first positions, prices, a backup, and what to do when an update goes wrong.</p>
@@ -90,7 +90,7 @@
   <p>If a new version causes you trouble, you can install the previous one over it. <strong>Do not uninstall Folioneer first.</strong></p>
   <ul>
     <li><strong>Windows</strong>: the installer says a newer version is already installed. Choose <strong>Do not uninstall</strong>.</li>
-    <li><strong>.deb package</strong>: the same command as to install it; confirm the downgrade.</li>
+    <li><strong>.deb package</strong>: the same command as to install it, with the name of the previous version's file; confirm the downgrade.</li>
     <li><strong>AppImage</strong>: just open the other file.</li>
   </ul>
   <p>A version may change the form of your data. The previous one can then no longer read it: it does not change it, and offers to restore the copy made before the update.</p>
