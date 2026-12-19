@@ -6,9 +6,12 @@ from pathlib import Path
 from check import check
 
 
+POLICY = "<meta http-equiv='Content-Security-Policy' content=\"default-src 'none'\">"
+
+
 def page(lang: str, other: str, body: str = "<h2 id='a'>A</h2>") -> str:
     return (
-        f"<!doctype html><html lang='{lang}'><head><title>T</title></head>"
+        f"<!doctype html><html lang='{lang}'><head>{POLICY}<title>T</title></head>"
         f"<body><a href='{other}'>x</a>{body}</body></html>"
     )
 
@@ -21,6 +24,7 @@ class Check(unittest.TestCase):
             (root / "index.html").write_text(fr or page("fr", "en/"), encoding="utf-8")
             if en is not None:
                 (root / "en/index.html").write_text(en or page("en", "../"), encoding="utf-8")
+            (root / "icons.svg").write_text('<svg><symbol id="menu"/></svg>', encoding="utf-8")
             (root / "site.css").write_text(css, encoding="utf-8")
             return "\n".join(check(root))
 
@@ -39,10 +43,16 @@ class Check(unittest.TestCase):
             sound + "<a href='en/#b'>x</a>": "no `b` on that page",
             sound + "<a href='../../x'>x</a>": "leads to no file",
             sound + "<script src='https://example.com/x.js'></script>": "from another site",
+            sound + "<svg><use href='/icons.svg#gone'></use></svg>": "no `gone` on that page",
+            sound + "<script>alert()</script>": "a script inside the page",
+            sound + "<p style='color:red'>x</p>": "of its own",
             sound + "<h2>B</h2>": "not as many sections",
         }.items():
             with self.subTest(said=said):
                 self.assertIn(said, self.problems(page("fr", "en/", body)))
+
+    def test_a_page_with_no_policy_is_refused(self):
+        self.assertIn("no strict Content-Security-Policy", self.problems(page("fr", "en/").replace(POLICY, "")))
 
     def test_a_page_in_one_language_only_is_refused(self):
         self.assertIn("not there in the other language", self.problems(en=None))
@@ -53,7 +63,7 @@ class Check(unittest.TestCase):
     def test_a_page_that_does_not_link_to_the_other_is_refused(self):
         self.assertIn("does not link to", self.problems(page("fr", "#a")))
 
-    def test_the_not_found_page_is_one_for_both_languages(self):
+    def test_the_not_found_page_is_one_for_every_language(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             (root / "404.html").write_text(page("fr", "/404.html"), encoding="utf-8")

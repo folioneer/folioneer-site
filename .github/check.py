@@ -4,10 +4,10 @@
   python3 .github/check.py [folder]   (`site` by default)
 
 Each page (`*.html`) is well formed (a doctype, every tag closed in its order, no id twice),
-names its language, its title and its images; every link, image, script and anchor inside the
-site exists; nothing is loaded from another site; and each page is there in French (the root)
-and in English (`en/`), with as many sections, each linked to the other, and in `sitemap.xml`
-when there is one. `404.html` is the exception: GitHub serves that one page for both languages.
+names its language, its title and its images, and lets the browser run and load only the site's files; every link, image, script and anchor inside the
+site exists; nothing is loaded from another site; and each page is there in every language of
+LANGUAGES, with as many sections, linked to the same page in the others, and in `sitemap.xml`
+when there is one. `404.html` is the exception: GitHub serves that one page for every language.
 Exit 1: the lines printed are what to fix.
 """
 import re
@@ -17,9 +17,11 @@ from pathlib import Path
 from urllib.parse import unquote, urldefrag
 
 ADDRESS = "https://folioneer.com/"
-BOTH_LANGUAGES = "404.html"
+# Each language and its folder. Another one is a folder here, and its line in each page's language list.
+LANGUAGES = {"fr": "", "en": "en/"}
+EVERY_LANGUAGE = "404.html"
 VOID = set("area base br col embed hr img input link meta source track wbr".split())
-LOADED = {("img", "src"), ("script", "src"), ("source", "src"), ("iframe", "src"), ("link", "href")}
+LOADED = {("img", "src"), ("script", "src"), ("source", "src"), ("iframe", "src"), ("link", "href"), ("use", "href")}
 
 
 class Page(HTMLParser):
@@ -30,6 +32,7 @@ class Page(HTMLParser):
         self.ids: set[str] = set()
         self.targets: list[tuple[str, str, dict]] = []
         self.lang = None
+        self.policy = ""
         self.tags: list[str] = []
         self.title = ""
         if not text.lstrip().lower().startswith("<!doctype html>"):
@@ -46,6 +49,12 @@ class Page(HTMLParser):
         self.tags.append(tag)
         if tag == "html":
             self.lang = found.get("lang")
+        if tag == "meta" and (found.get("http-equiv") or "").lower() == "content-security-policy":
+            self.policy = found.get("content") or ""
+        if tag == "script" and "src" not in found and found.get("type") != "application/ld+json":
+            self.say("a script inside the page: its policy refuses it")
+        if "style" in found or any(name.startswith("on") for name in found):
+            self.say(f"<{tag}> has a style or a script of its own: the page's policy refuses it")
         if tag == "img" and "alt" not in found:
             self.say("an image with no `alt`")
         if (name := found.get("id")) is not None:
@@ -78,9 +87,12 @@ class Page(HTMLParser):
             self.title += data
 
 
-def twin(name: str) -> str:
-    """The same page in the other language."""
-    return name.removeprefix("en/") if name.startswith("en/") else f"en/{name}"
+def split(name: str) -> tuple[str, str]:
+    """The page's language, and its name there: `en/guide.html` is `guide.html` in `en`."""
+    for language, folder in LANGUAGES.items():
+        if folder and name.startswith(folder):
+            return language, name.removeprefix(folder)
+    return next(iter(LANGUAGES)), name
 
 
 def file_of(root: Path, page: str, link: str) -> Path:
@@ -94,16 +106,21 @@ def check(root: Path) -> list[str]:
         path.relative_to(root).as_posix(): Page(path.read_text(encoding="utf-8"))
         for path in sorted(root.rglob("*.html"))
     }
+    ids = {name: page.ids for name, page in pages.items()}
+    for drawing in root.rglob("*.svg"):
+        ids[drawing.relative_to(root).as_posix()] = set(re.findall(r'\bid="([^"]+)"', drawing.read_text(encoding="utf-8")))
     problems = [] if pages else ["no page found"]
     sitemap = root / "sitemap.xml"
     listed = re.findall(r"<loc>(.*?)</loc>", sitemap.read_text(encoding="utf-8")) if sitemap.is_file() else None
     for name, page in pages.items():
         found = list(page.problems)
-        wanted = "en" if name.startswith("en/") else "fr"
+        wanted, same = split(name)
         if page.lang != wanted:
             found.append(f"its language is `{page.lang}`, not `{wanted}`")
         if not page.title.strip():
             found.append("no title")
+        if "default-src 'none'" not in page.policy or "unsafe" in page.policy:
+            found.append("no strict Content-Security-Policy")
         reached = set()
         for _, link, _ in page.targets:
             if re.match(r"([a-z][a-z0-9+.-]*:|//)", link, re.I):
@@ -116,18 +133,21 @@ def check(root: Path) -> list[str]:
                 continue
             there = file.relative_to(root).as_posix()
             reached.add(there)
-            if anchor and there in pages and anchor not in pages[there].ids:
+            if anchor and there in ids and anchor not in ids[there]:
                 found.append(f"`{link}`: no `{anchor}` on that page")
-        if name == BOTH_LANGUAGES:
+        if name == EVERY_LANGUAGE:
             problems += [f"{name}: {problem}" for problem in found]
             continue
         address = ADDRESS + re.sub(r"(^|/)index\.html$", r"\1", name)
         if listed is not None and address not in listed:
             found.append(f"`{address}` is not in sitemap.xml")
-        other = twin(name)
-        if other not in pages:
-            found.append(f"not there in the other language (`{other}`)")
-        else:
+        for language, folder in LANGUAGES.items():
+            if language == wanted:
+                continue
+            other = folder + same
+            if other not in pages:
+                found.append(f"not there in the other language (`{other}`)")
+                continue
             if other not in reached:
                 found.append(f"does not link to `{other}`")
             if page.tags.count("h2") != pages[other].tags.count("h2"):
@@ -141,5 +161,5 @@ def check(root: Path) -> list[str]:
 
 if __name__ == "__main__":
     lines = check(Path(sys.argv[1] if len(sys.argv) > 1 else "site"))
-    print("\n".join(lines) or "Every page is well formed, linked and there in both languages.")
+    print("\n".join(lines) or "Every page is well formed, linked and there in every language.")
     sys.exit(1 if lines else 0)
