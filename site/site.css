@@ -34,6 +34,7 @@ svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-wi
 .small { color: var(--soft); font-size: .9rem; }
 .note { background: var(--note); color: var(--on-note); border-radius: 1rem; padding: 1rem 1.25rem; }
 .note p { margin: 0; }
+.note ul { margin: .4rem 0 0; padding-left: 1.25rem; }
 code { background: var(--box); padding: .15rem .4rem; border-radius: .35rem; font-size: .9em; overflow-wrap: anywhere; }
 figure { margin: 1.25rem 0; }
 figcaption { color: var(--soft); font-size: .9rem; margin-top: .5rem; }
@@ -123,6 +124,7 @@ footer a { color: inherit; }
 .pair + .pair { margin-top: 2rem; }
 .pair > div > :first-child, .pair figure { margin-top: 0; }
 .topic ul, .topic ol { padding-left: 1.25rem; }
+.topic > ul > li { margin: .9rem 0; }
 .topic ol { list-style: none; padding: 0; counter-reset: step; }
 .topic ol li { counter-increment: step; position: relative; padding-left: 2.6rem; margin: .8rem 0; }
 .topic ol li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 1.75rem; height: 1.75rem; border-radius: 50%; display: grid; place-items: center; background: var(--primary); color: var(--on-primary); font-size: .85rem; font-weight: 700; }
@@ -175,7 +177,7 @@ footer a { color: inherit; }
 .agent h2 { font-size: clamp(1.8rem, 3.4vw, 2.7rem); line-height: 1.1; margin: 1rem 0; }
 .agent .chip { background: var(--gold); color: var(--on-gold); }
 .agent .lead, .agent .small { color: #e9ddff; }
-.agent .small a { color: inherit; }
+.agent p > a { color: #fff; font-weight: 600; }
 .agent ul { list-style: none; padding: 0; margin: 1.5rem 0; }
 .agent li { display: flex; gap: .75rem; margin: .7rem 0; }
 .agent li svg { color: var(--gold); }
