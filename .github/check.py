@@ -4,7 +4,7 @@
   python3 .github/check.py [folder]   (`site` by default)
 
 Each page (`*.html`) is well formed (a doctype, every tag closed in its order, no id twice),
-names its language, its title and its images; every link, image, script and anchor inside the
+names its language, its title and its images, and lets the browser run and load only the site's files; every link, image, script and anchor inside the
 site exists; nothing is loaded from another site; and each page is there in every language of
 LANGUAGES, with as many sections, linked to the same page in the others, and in `sitemap.xml`
 when there is one. `404.html` is the exception: GitHub serves that one page for every language.
@@ -32,6 +32,7 @@ class Page(HTMLParser):
         self.ids: set[str] = set()
         self.targets: list[tuple[str, str, dict]] = []
         self.lang = None
+        self.policy = ""
         self.tags: list[str] = []
         self.title = ""
         if not text.lstrip().lower().startswith("<!doctype html>"):
@@ -48,6 +49,12 @@ class Page(HTMLParser):
         self.tags.append(tag)
         if tag == "html":
             self.lang = found.get("lang")
+        if tag == "meta" and (found.get("http-equiv") or "").lower() == "content-security-policy":
+            self.policy = found.get("content") or ""
+        if tag == "script" and "src" not in found and found.get("type") != "application/ld+json":
+            self.say("a script inside the page: its policy refuses it")
+        if "style" in found or any(name.startswith("on") for name in found):
+            self.say(f"<{tag}> has a style or a script of its own: the page's policy refuses it")
         if tag == "img" and "alt" not in found:
             self.say("an image with no `alt`")
         if (name := found.get("id")) is not None:
@@ -112,6 +119,8 @@ def check(root: Path) -> list[str]:
             found.append(f"its language is `{page.lang}`, not `{wanted}`")
         if not page.title.strip():
             found.append("no title")
+        if "default-src 'none'" not in page.policy or "unsafe" in page.policy:
+            found.append("no strict Content-Security-Policy")
         reached = set()
         for _, link, _ in page.targets:
             if re.match(r"([a-z][a-z0-9+.-]*:|//)", link, re.I):

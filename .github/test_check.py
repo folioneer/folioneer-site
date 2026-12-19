@@ -6,9 +6,12 @@ from pathlib import Path
 from check import check
 
 
+POLICY = "<meta http-equiv='Content-Security-Policy' content=\"default-src 'none'\">"
+
+
 def page(lang: str, other: str, body: str = "<h2 id='a'>A</h2>") -> str:
     return (
-        f"<!doctype html><html lang='{lang}'><head><title>T</title></head>"
+        f"<!doctype html><html lang='{lang}'><head>{POLICY}<title>T</title></head>"
         f"<body><a href='{other}'>x</a>{body}</body></html>"
     )
 
@@ -41,10 +44,15 @@ class Check(unittest.TestCase):
             sound + "<a href='../../x'>x</a>": "leads to no file",
             sound + "<script src='https://example.com/x.js'></script>": "from another site",
             sound + "<svg><use href='/icons.svg#gone'></use></svg>": "no `gone` on that page",
+            sound + "<script>alert()</script>": "a script inside the page",
+            sound + "<p style='color:red'>x</p>": "of its own",
             sound + "<h2>B</h2>": "not as many sections",
         }.items():
             with self.subTest(said=said):
                 self.assertIn(said, self.problems(page("fr", "en/", body)))
+
+    def test_a_page_with_no_policy_is_refused(self):
+        self.assertIn("no strict Content-Security-Policy", self.problems(page("fr", "en/").replace(POLICY, "")))
 
     def test_a_page_in_one_language_only_is_refused(self):
         self.assertIn("not there in the other language", self.problems(en=None))
