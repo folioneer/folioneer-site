@@ -45,11 +45,11 @@
   <h2 id="linux">Installer sur Linux</h2>
   <h3>Avec le paquet .deb (Ubuntu, Debian)</h3>
   <p>Ouvrez un terminal dans le dossier du fichier téléchargé, puis :</p>
-  <p><code>sudo apt install ./Folioneer_*_amd64.deb</code></p>
+  <p><code>sudo apt install ./<span data-file="deb">Folioneer_*_amd64.deb</span></code></p>
   <p>Folioneer apparaît ensuite parmi vos applications.</p>
   <h3>Avec l'AppImage</h3>
   <p>Rien ne s'installe. Autorisez le fichier à s'exécuter (clic droit › Propriétés › Exécuter comme un programme), puis ouvrez-le. Dans un terminal :</p>
-  <p><code>chmod +x Folioneer_*_amd64.AppImage &amp;&amp; ./Folioneer_*_amd64.AppImage</code></p>
+  <p><code>chmod +x <span data-file="appimage">Folioneer_*_amd64.AppImage</span> &amp;&amp; ./<span data-file="appimage">Folioneer_*_amd64.AppImage</span></code></p>
 
   <h2 id="demarrer">Bien démarrer</h2>
   <p><a href="guide.html">Le guide de démarrage</a> : vos premières positions, les prix, une sauvegarde, et que faire si une mise à jour se passe mal.</p>
@@ -58,7 +58,7 @@
   <p>Si une nouvelle version vous pose problème, vous pouvez remettre la précédente par-dessus. <strong>Ne désinstallez pas Folioneer avant.</strong></p>
   <ul>
     <li><strong>Windows</strong> : l'installateur dit qu'une version plus récente est déjà installée. Choisissez <strong>Ne pas désinstaller</strong>.</li>
-    <li><strong>Paquet .deb</strong> : la même commande que pour l'installer ; confirmez le retour à une version antérieure.</li>
+    <li><strong>Paquet .deb</strong> : la même commande que pour l'installer, avec le nom du fichier de la version précédente ; confirmez le retour à une version antérieure.</li>
     <li><strong>AppImage</strong> : ouvrez simplement l'autre fichier.</li>
   </ul>
   <p>Une version peut changer la forme de vos données. La précédente ne peut alors plus les lire : elle ne les modifie pas, et propose de restaurer la copie faite avant la mise à jour.</p>
