@@ -108,3 +108,33 @@ if (steps) {
   }).observe(footer);
   steps.hidden = false;
 }
+
+// The guide: the contents follow the reading, and a screen opens in full over the page.
+const contents = [...document.querySelectorAll(".toc a")];
+if (contents.length > 0) {
+  const topics = contents.map((link) => document.querySelector(link.hash));
+  const read = () => {
+    const end = innerHeight + scrollY >= root.scrollHeight - 2;
+    const at = end ? topics.length - 1 : Math.max(0, topics.findLastIndex((topic) => topic.getBoundingClientRect().top <= 160));
+    contents.forEach((link, i) => (i === at ? link.setAttribute("aria-current", "true") : link.removeAttribute("aria-current")));
+  };
+  addEventListener("scroll", read, { passive: true });
+  addEventListener("resize", read);
+  read();
+}
+for (const link of document.querySelectorAll(".zoom")) {
+  link.addEventListener("click", (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    const viewer = document.createElement("dialog");
+    viewer.className = "viewer";
+    const image = document.createElement("img");
+    image.src = link.href;
+    image.alt = link.querySelector("img").alt;
+    viewer.append(image);
+    viewer.onclick = () => viewer.close();
+    viewer.onclose = () => viewer.remove();
+    document.body.append(viewer);
+    viewer.showModal();
+  });
+}

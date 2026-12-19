@@ -27,6 +27,7 @@
 <link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css">
 <script src="/site.js" defer></script>
+<script src="/downloads.js" defer></script>
 </head>
 <body class="shell">
 <aside class="rail" id="menu">
@@ -54,66 +55,165 @@
     </ul>
   </details>
 </header>
-<main class="wrap read">
+<main>
+<div class="page-head"><div class="wrap">
   <h1>Getting started with Folioneer</h1>
-  <p class="lead">From the installation to your first backup. The screens show invented data.</p>
-
-  <h2 id="install">Install</h2>
-  <p>Download Folioneer and follow the steps for your system: <a href="/#windows">Windows</a> or <a href="/#linux">Linux</a>.</p>
-
-  <h2 id="welcome">The welcome and the demo</h2>
-  <figure><img class="shot" src="/guide/welcome.png" width="900" height="620" loading="lazy" alt="The welcome screen: start my portfolio, or skip."></figure>
+  <p class="lead">From the installation to your first backup, then with your AI agent. The screens show invented data.</p>
+</div></div>
+<div class="wrap guide">
+<nav class="toc" aria-label="Contents">
+  <p>Getting started</p>
+  <ul>
+    <li><a href="#install"><svg aria-hidden="true"><use href="/icons.svg#download"></use></svg><span>Install</span></a></li>
+    <li><a href="#welcome"><svg aria-hidden="true"><use href="/icons.svg#eye"></use></svg><span>Welcome and demo</span></a></li>
+    <li><a href="#holdings"><svg aria-hidden="true"><use href="/icons.svg#wallet"></use></svg><span>Your positions</span></a></li>
+    <li><a href="#import"><svg aria-hidden="true"><use href="/icons.svg#file-up"></use></svg><span>CSV import</span></a></li>
+    <li><a href="#prices"><svg aria-hidden="true"><use href="/icons.svg#chart-line"></use></svg><span>Prices</span></a></li>
+    <li><a href="#backup"><svg aria-hidden="true"><use href="/icons.svg#save"></use></svg><span>Backup</span></a></li>
+  </ul>
+  <p>Going further</p>
+  <ul>
+    <li><a href="#agent"><svg aria-hidden="true"><use href="/icons.svg#bot"></use></svg><span>AI agent</span></a></li>
+  </ul>
+  <p>If something goes wrong</p>
+  <ul>
+    <li><a href="#problem"><svg aria-hidden="true"><use href="/icons.svg#message-square-warning"></use></svg><span>Report a problem</span></a></li>
+    <li><a href="#update"><svg aria-hidden="true"><use href="/icons.svg#history"></use></svg><span>Failed update</span></a></li>
+  </ul>
+</nav>
+<div class="topics">
+  <section class="topic" id="install">
+    <h2><span class="disc"><svg aria-hidden="true"><use href="/icons.svg#download"></use></svg></span>Install</h2>
+    <p>Download Folioneer and follow the steps for your system: <a href="/#windows">Windows</a> or <a href="/#linux">Linux</a>.</p>
+  </section>
+  <section class="topic" id="welcome">
+    <h2><span class="disc"><svg aria-hidden="true"><use href="/icons.svg#eye"></use></svg></span>The welcome and the demo</h2>
+    <div class="pair">
+    <div>
   <ul>
     <li><strong>Start my portfolio</strong> asks for three settings, which you can change later, then opens the <strong>First steps</strong>.</li>
     <li><strong>Explore the demo</strong>, in the Settings, opens an invented, read-only portfolio; your own stays as it is. It exists for a French portfolio only, for now. To get out of it: <strong>Leave the demo</strong>, at the top of the window.</li>
   </ul>
-  <figure><img class="shot" src="/guide/first-steps.png" width="900" height="690" loading="lazy" alt="The first steps: create an account, bring your holdings in, get prices, make a backup."></figure>
-  <p>Follow them in order: each one ticks itself. Begin with <strong>Create an account</strong>.</p>
-
-  <h2 id="holdings">Enter today's positions</h2>
+    </div>
+    <figure><a class="zoom" href="/guide/welcome.png" title="Enlarge"><img class="shot" src="/guide/welcome.png" width="900" height="620" loading="lazy" alt="The welcome screen: start my portfolio, or skip."></a></figure>
+    </div>
+    <div class="pair">
+    <div>
+  <p>Follow the <strong>First steps</strong> in order: each one ticks itself. Begin with <strong>Create an account</strong>.</p>
+    </div>
+    <figure><a class="zoom" href="/guide/first-steps.png" title="Enlarge"><img class="shot" src="/guide/first-steps.png" width="900" height="690" loading="lazy" alt="The first steps: create an account, bring your holdings in, get prices, make a backup."></a></figure>
+    </div>
+  </section>
+  <section class="topic" id="holdings">
+    <h2><span class="disc"><svg aria-hidden="true"><use href="/icons.svg#wallet"></use></svg></span>Enter today's positions</h2>
+    <div class="pair">
+    <div>
   <p>This is the quickest: no need to find your whole history.</p>
   <ol>
     <li>First create each security you hold: menu <strong>Assets</strong>, button <strong>+</strong>, then search for it by its name, its ticker or its ISIN.</li>
     <li>In the First steps, click <strong>Enter today's positions</strong>.</li>
     <li>Choose the security, then give the quantity and the <strong>total cost</strong>: what you paid in all, not what it is worth today.</li>
   </ol>
-  <figure><img class="shot" src="/guide/opening-balance.png" width="900" height="660" loading="lazy" alt="The Add a position window: account, asset, date, quantity and total cost."></figure>
   <p>Later purchases and sales are then recorded one by one. A position created this way has no history before its date.</p>
-
-  <h2 id="import">Import a CSV file</h2>
+    </div>
+    <figure><a class="zoom" href="/guide/opening-balance.png" title="Enlarge"><img class="shot" src="/guide/opening-balance.png" width="900" height="660" loading="lazy" alt="The Add a position window: account, asset, date, quantity and total cost."></a></figure>
+    </div>
+  </section>
+  <section class="topic" id="import">
+    <h2><span class="disc"><svg aria-hidden="true"><use href="/icons.svg#file-up"></use></svg></span>Import a CSV file</h2>
+    <div class="pair">
+    <div>
   <p>If your broker offers a CSV export of your operations:</p>
   <ol>
     <li>Open the account, then click <strong>Import a file</strong>.</li>
     <li>For a broker's first file, say what each column holds and what each operation is. This mapper is kept for the next times.</li>
     <li>Check the preview: nothing is recorded until you confirm. An unknown asset is created, or matched to one of yours, there.</li>
   </ol>
-  <figure><img class="shot" src="/guide/import.png" width="900" height="420" loading="lazy" alt="The import window: choose a CSV file from your broker."></figure>
   <p>Importing the same file twice does not record the same rows twice.</p>
-
-  <h2 id="prices">Get prices</h2>
+    </div>
+    <figure><a class="zoom" href="/guide/import.png" title="Enlarge"><img class="shot" src="/guide/import.png" width="900" height="420" loading="lazy" alt="The import window: choose a CSV file from your broker."></a></figure>
+    </div>
+  </section>
+  <section class="topic" id="prices">
+    <h2><span class="disc"><svg aria-hidden="true"><use href="/icons.svg#chart-line"></use></svg></span>Get prices</h2>
+    <div class="pair">
+    <div>
   <p>Prices are off at first: Folioneer contacts no source until you choose one, in <strong>Settings › Prices</strong>.</p>
-  <figure><img class="shot" src="/guide/prices.png" width="640" height="290" loading="lazy" alt="The choice of the price source and the notice to accept."></figure>
   <p>You can also type your prices yourself, on each position of an account.</p>
-  <p><strong>Behind a proxy</strong>: Folioneer goes through the proxy set in the Windows settings (<strong>Proxy › Manual proxy setup</strong>). An automatic configuration script is not read: ask your IT department for the proxy's address and put it in the <code>HTTPS_PROXY</code> environment variable, for example <code>http://proxy.example:8080</code>.</p>
-
-  <h2 id="backup">Save a backup</h2>
+  <details class="more"><summary>Behind a proxy</summary><p>Folioneer goes through the proxy set in the Windows settings (<strong>Proxy › Manual proxy setup</strong>). An automatic configuration script is not read: ask your IT department for the proxy's address and put it in the <code>HTTPS_PROXY</code> environment variable, for example <code>http://proxy.example:8080</code>.</p></details>
+    </div>
+    <figure><a class="zoom" href="/guide/prices.png" title="Enlarge"><img class="shot" src="/guide/prices.png" width="640" height="290" loading="lazy" alt="The choice of the price source and the notice to accept."></a></figure>
+    </div>
+  </section>
+  <section class="topic" id="backup">
+    <h2><span class="disc"><svg aria-hidden="true"><use href="/icons.svg#save"></use></svg></span>Save a backup</h2>
+    <div class="pair">
+    <div>
   <p>In <strong>Settings › Your data</strong>, click <strong>Save a backup…</strong> and choose a folder, on a USB key or another disk if you can. Do it again regularly.</p>
-  <figure><img class="shot" src="/guide/backup.png" width="640" height="330" loading="lazy" alt="The Backup section: save a backup, restore a file, and the copies kept on this computer."></figure>
   <p>This file holds your whole portfolio and is not encrypted: keep it somewhere safe. <strong>Restore a file…</strong> puts it back, on this computer or another.</p>
-
-  <h2 id="problem">Report a problem</h2>
+    </div>
+    <figure><a class="zoom" href="/guide/backup.png" title="Enlarge"><img class="shot" src="/guide/backup.png" width="640" height="330" loading="lazy" alt="The Backup section: save a backup, restore a file, and the copies kept on this computer."></a></figure>
+    </div>
+  </section>
+  <section class="topic" id="agent">
+    <h2><span class="disc"><svg aria-hidden="true"><use href="/icons.svg#bot"></use></svg></span>Connect your AI agent</h2>
+    <div class="pair">
+    <div>
+      <p>An AI agent installed on this computer, such as Claude Desktop or Claude Code, can read your portfolio and record operations in it. Give it a trade confirmation, or ask it a question.</p>
+      <ol>
+        <li>In <strong>Settings › AI agents</strong>, turn on <strong>Allow AI agents to connect</strong>. It is off at first.</li>
+        <li>Add Folioneer to your agent, once: see below.</li>
+        <li>Keep Folioneer open and ask the agent what you want. Folioneer shows <strong>An AI agent asks to connect</strong>: click <strong>Allow for this session</strong>.</li>
+      </ol>
+    </div>
+    <figure role="img" aria-label="An AI agent asks to connect">
+      <div class="ui allow">
+        <b>An AI agent asks to connect</b>
+        <dl><dt>AI agent</dt><dd>Claude Desktop</dd><dt>Started by</dt><dd>claire, on this computer</dd></dl>
+        <p>Before changing a transaction you typed, it asks you.</p>
+        <div class="btns"><span class="b2">Allow for this session</span><span class="b1">Refuse</span></div>
+      </div>
+    </figure>
+    </div>
+    <div class="ways">
+      <div>
+        <h3>Claude Desktop</h3>
+        <p>With the Windows installer or the .deb package: download <a data-download="mcpb" href="https://github.com/folioneer/folioneer/releases/latest">Folioneer's .mcpb file</a>, open it, then confirm in Claude Desktop.</p>
+        <p class="small">Another agent, or Claude Desktop with the AppImage: <a href="https://github.com/folioneer/folioneer#ai-agents-model-context-protocol">the configuration to write</a>.</p>
+      </div>
+      <div>
+        <h3>Claude Code</h3>
+        <p>In a terminal, the command for your system:</p>
+        <p class="command"><span class="small">Windows (PowerShell)</span> <code>claude mcp add folioneer -- &quot;$env:LOCALAPPDATA\Folioneer\folioneer.exe&quot; --mcp</code></p>
+        <p class="command"><span class="small">.deb package</span> <code>claude mcp add folioneer -- folioneer --mcp</code></p>
+        <p class="command"><span class="small">AppImage, with your file's address</span> <code>claude mcp add folioneer -- ~/Applications/Folioneer.AppImage --mcp</code></p>
+      </div>
+    </div>
+    <div class="note"><p><strong>What you allow.</strong> Until you disconnect it or close Folioneer, the agent can read and change anything in the profile in use. Before changing a transaction you typed, it asks you. What it reads is sent to the AI service you use.</p></div>
+    <p>What it records is marked with its name. At the top of the window, you see what it did, you can remove everything it recorded in the session, and <strong>disconnect</strong> it.</p>
+  </section>
+  <section class="topic" id="problem">
+    <h2><span class="disc"><svg aria-hidden="true"><use href="/icons.svg#message-square-warning"></use></svg></span>Report a problem</h2>
+    <div class="pair">
+    <div>
   <p>In the menu, click <strong>Report a problem</strong> and write what happened.</p>
-  <figure><img class="shot" src="/guide/report.png" width="900" height="760" loading="lazy" alt="The Report a problem window: your text, what is added to it, and the email services offered."></figure>
   <p>You see all that is added; names and amounts are masked. Nothing leaves by itself: your email opens, and you are the one who sends it.</p>
-
-  <h2 id="update">An update went wrong</h2>
-  <div class="note"><p><strong>Do not uninstall Folioneer.</strong> If you do anyway, never tick the box that offers to delete the application data: your portfolio and its copies may be erased.</p></div>
+    </div>
+    <figure><a class="zoom" href="/guide/report.png" title="Enlarge"><img class="shot" src="/guide/report.png" width="900" height="760" loading="lazy" alt="The Report a problem window: your text, what is added to it, and the email services offered."></a></figure>
+    </div>
+  </section>
+  <section class="topic" id="update">
+    <h2><span class="disc"><svg aria-hidden="true"><use href="/icons.svg#history"></use></svg></span>An update went wrong</h2>
+    <div class="note"><p><strong>Do not uninstall Folioneer.</strong> If you do anyway, never tick the box that offers to delete the application data: your portfolio and its copies may be erased.</p></div>
   <ul>
     <li><strong>The installation stopped, or Folioneer is gone</strong>: <a href="/#download">download it</a> and run the installation again. Your portfolio is not in the program's folder.</li>
     <li><strong>The new version could not update your portfolio</strong>: it is untouched. Folioneer puts the previous version back by itself; if it cannot, or with the .deb package, it says which one to install.</li>
     <li><strong>The new version opens, but something is wrong</strong>: save a backup, then <a href="/versions.html">install the previous version over it</a>. If it can no longer read your portfolio, it offers to restore the copy made before the update. What you recorded since that copy will not be in it.</li>
   </ul>
   <p>In every case, <a href="#problem">tell us what happened</a>.</p>
+  </section>
+</div>
+</div>
 </main>
 <footer><div class="wrap">
   <h2 id="legal">Legal notices</h2>
