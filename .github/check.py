@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Checks the site's pages: run by the `Pages` workflow on each pull request.
 
-  python3 .github/check.py [folder]
+  python3 .github/check.py [folder]   (`site` by default)
 
 Each page (`*.html`) is well formed (a doctype, every tag closed in its order, no id twice),
 names its language, its title and its images; every link, image, script and anchor inside the
@@ -129,6 +129,6 @@ def check(root: Path) -> list[str]:
 
 
 if __name__ == "__main__":
-    lines = check(Path(sys.argv[1] if len(sys.argv) > 1 else "."))
+    lines = check(Path(sys.argv[1] if len(sys.argv) > 1 else "site"))
     print("\n".join(lines) or "Every page is well formed, linked and there in both languages.")
     sys.exit(1 if lines else 0)

@@ -1,6 +1,8 @@
 # folioneer-site
 
-The download page of [Folioneer](https://github.com/folioneer/folioneer), published by GitHub Pages: `index.html` in French, `en/index.html` in English. A merge into `main` publishes it.
+The download page of [Folioneer](https://github.com/folioneer/folioneer), published by GitHub Pages at <https://folioneer.com>. `site/` is what is published, and nothing else: the download page (`index.html`) and the getting-started guide (`guide.html`, its screenshots in `guide/`), in French at its root and in English in `en/`. A merge into `main` publishes it, once the check is green.
+
+Its issues are filed in [folioneer/folioneer](https://github.com/folioneer/folioneer/issues), on the Folioneer board; a pull request here names its issue in full (`Refs folioneer/folioneer#1029`).
 
 - A wording changes in both languages.
 - `downloads.js` reads the latest version and the ones before it from the releases; nothing here names a version.
