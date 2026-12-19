@@ -31,16 +31,16 @@ async function show() {
   for (const kind of Object.keys(KINDS)) {
     const file = fileOf(latest, kind);
     if (!file) continue;
-    const button = document.getElementById(`download-${kind}`);
-    button.href = file.browser_download_url;
-    button.querySelector("[data-size]").textContent = ` · ${megabytes(file.size)}`;
+    for (const button of document.querySelectorAll(`[data-download="${kind}"]`)) button.href = file.browser_download_url;
+    for (const about of document.querySelectorAll(`[data-about="${kind}"]`)) {
+      about.textContent = `Version ${version(latest)} · ${megabytes(file.size)}`;
+    }
     // The exact name: `Folioneer_*` would take in every version kept in the folder.
     for (const name of document.querySelectorAll(`[data-file="${kind}"]`)) name.textContent = file.name;
   }
-  const current = document.getElementById("latest");
-  current.textContent = `Version ${version(latest)} · ${day(latest.published_at)}`;
 
   const rows = document.getElementById("previous-rows");
+  if (!rows) return;
   rows.replaceChildren(
     ...previous.slice(0, PREVIOUS_SHOWN).map((release) => {
       const row = document.createElement("tr");
@@ -61,6 +61,12 @@ async function show() {
   document.getElementById("previous-table").hidden = previous.length === 0;
 }
 
+// The first button names the visitor's system; it leads to the installation until the file is known.
 const system = /Windows/.test(navigator.userAgent) ? "windows" : /Linux/.test(navigator.userAgent) && !/Android/.test(navigator.userAgent) ? "deb" : null;
-if (system) document.getElementById(`download-${system}`).classList.add("here");
+const first = document.getElementById("get");
+if (first && system) {
+  first.dataset.download = system;
+  first.querySelector("small").dataset.about = system;
+  first.querySelector("b").textContent = first.dataset[system];
+}
 show().catch(() => {});

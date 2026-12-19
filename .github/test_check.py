@@ -21,6 +21,7 @@ class Check(unittest.TestCase):
             (root / "index.html").write_text(fr or page("fr", "en/"), encoding="utf-8")
             if en is not None:
                 (root / "en/index.html").write_text(en or page("en", "../"), encoding="utf-8")
+            (root / "icons.svg").write_text('<svg><symbol id="menu"/></svg>', encoding="utf-8")
             (root / "site.css").write_text(css, encoding="utf-8")
             return "\n".join(check(root))
 
@@ -39,6 +40,7 @@ class Check(unittest.TestCase):
             sound + "<a href='en/#b'>x</a>": "no `b` on that page",
             sound + "<a href='../../x'>x</a>": "leads to no file",
             sound + "<script src='https://example.com/x.js'></script>": "from another site",
+            sound + "<svg><use href='/icons.svg#gone'></use></svg>": "no `gone` on that page",
             sound + "<h2>B</h2>": "not as many sections",
         }.items():
             with self.subTest(said=said):
@@ -53,7 +55,7 @@ class Check(unittest.TestCase):
     def test_a_page_that_does_not_link_to_the_other_is_refused(self):
         self.assertIn("does not link to", self.problems(page("fr", "#a")))
 
-    def test_the_not_found_page_is_one_for_both_languages(self):
+    def test_the_not_found_page_is_one_for_every_language(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             (root / "404.html").write_text(page("fr", "/404.html"), encoding="utf-8")
