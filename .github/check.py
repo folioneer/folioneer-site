@@ -6,7 +6,8 @@
 Each page (`*.html`) is well formed (a doctype, every tag closed in its order, no id twice),
 names its language, its title and its images; every link, image, script and anchor inside the
 site exists; nothing is loaded from another site; and each page is there in French (the root)
-and in English (`en/`), with as many sections, each linked to the other.
+and in English (`en/`), with as many sections, each linked to the other, and in `sitemap.xml`
+when there is one. `404.html` is the exception: GitHub serves that one page for both languages.
 Exit 1: the lines printed are what to fix.
 """
 import re
@@ -15,6 +16,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urldefrag
 
+ADDRESS = "https://folioneer.com/"
+BOTH_LANGUAGES = "404.html"
 VOID = set("area base br col embed hr img input link meta source track wbr".split())
 LOADED = {("img", "src"), ("script", "src"), ("source", "src"), ("iframe", "src"), ("link", "href")}
 
@@ -92,6 +95,8 @@ def check(root: Path) -> list[str]:
         for path in sorted(root.rglob("*.html"))
     }
     problems = [] if pages else ["no page found"]
+    sitemap = root / "sitemap.xml"
+    listed = re.findall(r"<loc>(.*?)</loc>", sitemap.read_text(encoding="utf-8")) if sitemap.is_file() else None
     for name, page in pages.items():
         found = list(page.problems)
         wanted = "en" if name.startswith("en/") else "fr"
@@ -113,6 +118,12 @@ def check(root: Path) -> list[str]:
             reached.add(there)
             if anchor and there in pages and anchor not in pages[there].ids:
                 found.append(f"`{link}`: no `{anchor}` on that page")
+        if name == BOTH_LANGUAGES:
+            problems += [f"{name}: {problem}" for problem in found]
+            continue
+        address = ADDRESS + re.sub(r"(^|/)index\.html$", r"\1", name)
+        if listed is not None and address not in listed:
+            found.append(f"`{address}` is not in sitemap.xml")
         other = twin(name)
         if other not in pages:
             found.append(f"not there in the other language (`{other}`)")

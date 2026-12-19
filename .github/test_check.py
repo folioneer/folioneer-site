@@ -53,6 +53,23 @@ class Check(unittest.TestCase):
     def test_a_page_that_does_not_link_to_the_other_is_refused(self):
         self.assertIn("does not link to", self.problems(page("fr", "#a")))
 
+    def test_the_not_found_page_is_one_for_both_languages(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "404.html").write_text(page("fr", "/404.html"), encoding="utf-8")
+            self.assertEqual(check(root), [])
+            (root / "404.html").write_text(page("fr", "/gone.html"), encoding="utf-8")
+            self.assertIn("leads to no file", "\n".join(check(root)))
+
+    def test_a_page_missing_from_the_sitemap_is_refused(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "en").mkdir()
+            (root / "index.html").write_text(page("fr", "en/"), encoding="utf-8")
+            (root / "en/index.html").write_text(page("en", "../"), encoding="utf-8")
+            (root / "sitemap.xml").write_text("<loc>https://folioneer.com/</loc>", encoding="utf-8")
+            self.assertEqual(check(root), ["en/index.html: `https://folioneer.com/en/` is not in sitemap.xml"])
+
     def test_a_style_that_loads_from_another_site_is_refused(self):
         self.assertIn("from another site", self.problems(css="body { background: url(https://example.com/x.png) }"))
 
