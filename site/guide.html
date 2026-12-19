@@ -1,26 +1,27 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Folioneer — guide : positions, import CSV, sauvegarde</title>
-<meta name="description" content="Installer Folioneer, saisir vos positions, obtenir les prix, enregistrer une sauvegarde, et que faire si une mise à jour se passe mal.">
+<title>Folioneer — guide: positions, CSV import, backup</title>
+<meta name="description" content="Install Folioneer, enter your positions, get prices, save a backup, and what to do when an update goes wrong.">
 <link rel="canonical" href="https://folioneer.com/guide.html">
-<link rel="alternate" hreflang="fr" href="https://folioneer.com/guide.html">
-<link rel="alternate" hreflang="en" href="https://folioneer.com/en/guide.html">
-<link rel="alternate" hreflang="x-default" href="https://folioneer.com/en/guide.html">
+<link rel="alternate" hreflang="fr" href="https://folioneer.com/fr/guide.html">
+<link rel="alternate" hreflang="en" href="https://folioneer.com/guide.html">
+<link rel="alternate" hreflang="x-default" href="https://folioneer.com/guide.html">
+<script src="/language.js"></script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Folioneer">
-<meta property="og:locale" content="fr_FR">
+<meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://folioneer.com/guide.html">
-<meta property="og:title" content="Folioneer — guide : positions, import CSV, sauvegarde">
-<meta property="og:description" content="Installer Folioneer, saisir vos positions, obtenir les prix, enregistrer une sauvegarde, et que faire si une mise à jour se passe mal.">
-<meta property="og:image" content="https://folioneer.com/share-fr.png">
+<meta property="og:title" content="Folioneer — guide: positions, CSV import, backup">
+<meta property="og:description" content="Install Folioneer, enter your positions, get prices, save a backup, and what to do when an update goes wrong.">
+<meta property="og:image" content="https://folioneer.com/share-en.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="La maison de Folioneer et la phrase : Suivez votre portefeuille sur votre ordinateur.">
+<meta property="og:image:alt" content="Folioneer's house and the sentence: Track your portfolio on your computer.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/icon.png">
 <link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
@@ -29,97 +30,97 @@
 </head>
 <body class="shell">
 <aside class="rail" id="menu">
-  <div class="rail-top"><button class="toggle" aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu" data-open="Ouvrir le menu" data-close="Replier le menu"><svg class="menu" aria-hidden="true"><use href="/icons.svg#menu"></use></svg><svg class="close" aria-hidden="true"><use href="/icons.svg#x"></use></svg></button></div>
-  <nav aria-label="Le site">
-    <a class="item" href="/" title="Accueil"><svg aria-hidden="true"><use href="/icons.svg#house"></use></svg><span>Accueil</span></a>
-    <a class="item" href="/#telecharger" title="Télécharger"><svg aria-hidden="true"><use href="/icons.svg#download"></use></svg><span>Télécharger</span></a>
-    <a class="item" href="/guide.html" aria-current="page" title="Guide de démarrage"><svg aria-hidden="true"><use href="/icons.svg#book-open"></use></svg><span>Guide de démarrage</span></a>
-    <a class="item" href="/versions.html" title="Versions précédentes"><svg aria-hidden="true"><use href="/icons.svg#history"></use></svg><span>Versions précédentes</span></a>
-    <a class="item" href="https://github.com/folioneer/folioneer" title="Code source sur GitHub"><svg class="fill" aria-hidden="true"><use href="/icons.svg#github"></use></svg><span>Code source sur GitHub</span></a>
+  <div class="rail-top"><button class="toggle" aria-controls="menu" aria-expanded="false" aria-label="Open the menu" data-open="Open the menu" data-close="Collapse the menu"><svg class="menu" aria-hidden="true"><use href="/icons.svg#menu"></use></svg><svg class="close" aria-hidden="true"><use href="/icons.svg#x"></use></svg></button></div>
+  <nav aria-label="The site">
+    <a class="item" href="/" title="Home"><svg aria-hidden="true"><use href="/icons.svg#house"></use></svg><span>Home</span></a>
+    <a class="item" href="/#download" title="Download"><svg aria-hidden="true"><use href="/icons.svg#download"></use></svg><span>Download</span></a>
+    <a class="item" href="/guide.html" aria-current="page" title="Getting-started guide"><svg aria-hidden="true"><use href="/icons.svg#book-open"></use></svg><span>Getting-started guide</span></a>
+    <a class="item" href="/versions.html" title="Previous versions"><svg aria-hidden="true"><use href="/icons.svg#history"></use></svg><span>Previous versions</span></a>
+    <a class="item" href="https://github.com/folioneer/folioneer" title="Source code on GitHub"><svg class="fill" aria-hidden="true"><use href="/icons.svg#github"></use></svg><span>Source code on GitHub</span></a>
   </nav>
-  <nav aria-label="Aide">
-    <a class="item" href="/#avis" title="Signaler un problème"><svg aria-hidden="true"><use href="/icons.svg#message-square-warning"></use></svg><span>Signaler un problème</span></a>
+  <nav aria-label="Help">
+    <a class="item" href="/#feedback" title="Report a problem"><svg aria-hidden="true"><use href="/icons.svg#message-square-warning"></use></svg><span>Report a problem</span></a>
   </nav>
 </aside>
 <div class="shade"></div>
 <div>
 <header class="bar">
-  <button class="toggle" aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu" data-open="Ouvrir le menu" data-close="Replier le menu"><svg class="menu" aria-hidden="true"><use href="/icons.svg#menu"></use></svg></button><a href="/"><img src="/icon-light.png" width="128" height="128" alt="">Folioneer</a>
+  <button class="toggle" aria-controls="menu" aria-expanded="false" aria-label="Open the menu" data-open="Open the menu" data-close="Collapse the menu"><svg class="menu" aria-hidden="true"><use href="/icons.svg#menu"></use></svg></button><a href="/"><img src="/icon-light.png" width="128" height="128" alt="">Folioneer</a>
   <details class="lang">
-    <summary aria-label="FR, Français : changer de langue"><svg class="flag" aria-hidden="true"><use href="/icons.svg#flag-fr"></use></svg><span class="long">Français</span><span class="short">FR</span><svg aria-hidden="true"><use href="/icons.svg#chevron-down"></use></svg></summary>
+    <summary aria-label="EN, English: change language"><svg class="flag" aria-hidden="true"><use href="/icons.svg#flag-en"></use></svg><span class="long">English</span><span class="short">EN</span><svg aria-hidden="true"><use href="/icons.svg#chevron-down"></use></svg></summary>
     <ul>
-      <li><a href="/guide.html" lang="fr" hreflang="fr" aria-current="true"><svg class="flag" aria-hidden="true"><use href="/icons.svg#flag-fr"></use></svg><span>Français</span><svg aria-hidden="true"><use href="/icons.svg#check"></use></svg></a></li>
-      <li><a href="/en/guide.html" lang="en" hreflang="en"><svg class="flag" aria-hidden="true"><use href="/icons.svg#flag-en"></use></svg><span>English</span></a></li>
+      <li><a href="/fr/guide.html" lang="fr" hreflang="fr"><svg class="flag" aria-hidden="true"><use href="/icons.svg#flag-fr"></use></svg><span>Français</span></a></li>
+      <li><a href="/guide.html" lang="en" hreflang="en" aria-current="true"><svg class="flag" aria-hidden="true"><use href="/icons.svg#flag-en"></use></svg><span>English</span><svg aria-hidden="true"><use href="/icons.svg#check"></use></svg></a></li>
     </ul>
   </details>
 </header>
 <main class="wrap read">
-  <h1>Bien démarrer avec Folioneer</h1>
-  <p class="lead">De l'installation à votre première sauvegarde. Les écrans montrent des données inventées.</p>
+  <h1>Getting started with Folioneer</h1>
+  <p class="lead">From the installation to your first backup. The screens show invented data.</p>
 
-  <h2 id="installer">Installer</h2>
-  <p>Téléchargez Folioneer et suivez les étapes de votre système : <a href="/#windows">Windows</a> ou <a href="/#linux">Linux</a>.</p>
+  <h2 id="install">Install</h2>
+  <p>Download Folioneer and follow the steps for your system: <a href="/#windows">Windows</a> or <a href="/#linux">Linux</a>.</p>
 
-  <h2 id="accueil">L'accueil et la démo</h2>
-  <figure><img class="shot" src="/guide/welcome.png" width="900" height="620" loading="lazy" alt="L'écran d'accueil : explorer la démo, commencer mon portefeuille, ou passer."></figure>
+  <h2 id="welcome">The welcome and the demo</h2>
+  <figure><img class="shot" src="/guide/welcome.png" width="900" height="620" loading="lazy" alt="The welcome screen: start my portfolio, or skip."></figure>
   <ul>
-    <li><strong>Explorer la démo</strong> ouvre un portefeuille inventé, en lecture seule. Le vôtre reste vide. Pour en sortir : <strong>Quitter la démo</strong>, en haut de la fenêtre. La démo est proposée quand votre système est en français ; elle est aussi dans les Paramètres.</li>
-    <li><strong>Commencer mon portefeuille</strong> demande trois réglages, que vous pourrez changer, puis ouvre les <strong>Premiers pas</strong>.</li>
+    <li><strong>Start my portfolio</strong> asks for three settings, which you can change later, then opens the <strong>First steps</strong>.</li>
+    <li><strong>Explore the demo</strong>, in the Settings, opens an invented, read-only portfolio; your own stays as it is. It exists for a French portfolio only, for now. To get out of it: <strong>Leave the demo</strong>, at the top of the window.</li>
   </ul>
-  <figure><img class="shot" src="/guide/first-steps.png" width="900" height="690" loading="lazy" alt="Les premiers pas : créer un compte, ajouter vos positions, obtenir les prix, faire une sauvegarde."></figure>
-  <p>Suivez-les dans l'ordre : chaque étape se coche d'elle-même. Commencez par <strong>Créer un compte</strong>.</p>
+  <figure><img class="shot" src="/guide/first-steps.png" width="900" height="690" loading="lazy" alt="The first steps: create an account, bring your holdings in, get prices, make a backup."></figure>
+  <p>Follow them in order: each one ticks itself. Begin with <strong>Create an account</strong>.</p>
 
-  <h2 id="positions">Saisir vos positions du jour</h2>
-  <p>C'est le plus rapide : pas besoin de retrouver tout votre historique.</p>
+  <h2 id="holdings">Enter today's positions</h2>
+  <p>This is the quickest: no need to find your whole history.</p>
   <ol>
-    <li>Créez d'abord chaque titre que vous détenez : menu <strong>Actifs</strong>, bouton <strong>+</strong>, puis cherchez-le par son nom, son ticker ou son ISIN.</li>
-    <li>Dans les Premiers pas, cliquez sur <strong>Saisir les positions du jour</strong>.</li>
-    <li>Choisissez le titre, puis indiquez la quantité et le <strong>coût total</strong> : ce que vous avez payé en tout, pas la valeur d'aujourd'hui.</li>
+    <li>First create each security you hold: menu <strong>Assets</strong>, button <strong>+</strong>, then search for it by its name, its ticker or its ISIN.</li>
+    <li>In the First steps, click <strong>Enter today's positions</strong>.</li>
+    <li>Choose the security, then give the quantity and the <strong>total cost</strong>: what you paid in all, not what it is worth today.</li>
   </ol>
-  <figure><img class="shot" src="/guide/opening-balance.png" width="900" height="660" loading="lazy" alt="La fenêtre Ajouter une position : compte, actif, date, quantité et coût total."></figure>
-  <p>Les achats et les ventes suivants s'enregistrent ensuite un par un. Une position créée ainsi n'a pas d'historique avant sa date.</p>
+  <figure><img class="shot" src="/guide/opening-balance.png" width="900" height="660" loading="lazy" alt="The Add a position window: account, asset, date, quantity and total cost."></figure>
+  <p>Later purchases and sales are then recorded one by one. A position created this way has no history before its date.</p>
 
-  <h2 id="importer">Importer un fichier CSV</h2>
-  <p>Si votre courtier propose un export CSV de vos opérations :</p>
+  <h2 id="import">Import a CSV file</h2>
+  <p>If your broker offers a CSV export of your operations:</p>
   <ol>
-    <li>Ouvrez le compte, puis cliquez sur <strong>Importer un fichier</strong>.</li>
-    <li>Au premier fichier d'un courtier, indiquez ce que contient chaque colonne et ce que représente chaque opération. Ce modèle est gardé pour les fois suivantes.</li>
-    <li>Vérifiez l'aperçu : rien n'est enregistré avant votre confirmation. Un actif inconnu se crée, ou s'associe à l'un des vôtres, à cet endroit.</li>
+    <li>Open the account, then click <strong>Import a file</strong>.</li>
+    <li>For a broker's first file, say what each column holds and what each operation is. This mapper is kept for the next times.</li>
+    <li>Check the preview: nothing is recorded until you confirm. An unknown asset is created, or matched to one of yours, there.</li>
   </ol>
-  <figure><img class="shot" src="/guide/import.png" width="900" height="420" loading="lazy" alt="La fenêtre d'import : choisir un fichier CSV de votre courtier."></figure>
-  <p>Importer deux fois le même fichier n'enregistre pas deux fois les mêmes lignes.</p>
+  <figure><img class="shot" src="/guide/import.png" width="900" height="420" loading="lazy" alt="The import window: choose a CSV file from your broker."></figure>
+  <p>Importing the same file twice does not record the same rows twice.</p>
 
-  <h2 id="prix">Obtenir les prix</h2>
-  <p>Les prix sont désactivés au départ : Folioneer ne contacte aucune source tant que vous n'en choisissez pas une, dans <strong>Paramètres › Prix</strong>.</p>
-  <figure><img class="shot" src="/guide/prices.png" width="640" height="290" loading="lazy" alt="Le choix de la source des prix et l'avertissement à accepter."></figure>
-  <p>Vous pouvez aussi saisir vos prix vous-même, sur chaque position d'un compte.</p>
-  <p><strong>Derrière un proxy</strong> : Folioneer passe par le proxy indiqué dans les paramètres de Windows (<strong>Proxy › Configuration manuelle</strong>). Un script de configuration automatique n'est pas lu : demandez l'adresse du proxy à votre service informatique et mettez-la dans la variable d'environnement <code>HTTPS_PROXY</code>, par exemple <code>http://proxy.exemple:8080</code>.</p>
+  <h2 id="prices">Get prices</h2>
+  <p>Prices are off at first: Folioneer contacts no source until you choose one, in <strong>Settings › Prices</strong>.</p>
+  <figure><img class="shot" src="/guide/prices.png" width="640" height="290" loading="lazy" alt="The choice of the price source and the notice to accept."></figure>
+  <p>You can also type your prices yourself, on each position of an account.</p>
+  <p><strong>Behind a proxy</strong>: Folioneer goes through the proxy set in the Windows settings (<strong>Proxy › Manual proxy setup</strong>). An automatic configuration script is not read: ask your IT department for the proxy's address and put it in the <code>HTTPS_PROXY</code> environment variable, for example <code>http://proxy.example:8080</code>.</p>
 
-  <h2 id="sauvegarder">Enregistrer une sauvegarde</h2>
-  <p>Dans <strong>Paramètres › Vos données</strong>, cliquez sur <strong>Enregistrer une sauvegarde…</strong> et choisissez un dossier, si possible sur une clé USB ou un autre disque. Recommencez régulièrement.</p>
-  <figure><img class="shot" src="/guide/backup.png" width="640" height="330" loading="lazy" alt="La section Sauvegarde : enregistrer une sauvegarde, restaurer un fichier, et les copies gardées sur cet ordinateur."></figure>
-  <p>Ce fichier contient tout votre portefeuille et n'est pas chiffré : gardez-le en lieu sûr. <strong>Restaurer un fichier…</strong> le remet en place, sur cet ordinateur ou sur un autre.</p>
+  <h2 id="backup">Save a backup</h2>
+  <p>In <strong>Settings › Your data</strong>, click <strong>Save a backup…</strong> and choose a folder, on a USB key or another disk if you can. Do it again regularly.</p>
+  <figure><img class="shot" src="/guide/backup.png" width="640" height="330" loading="lazy" alt="The Backup section: save a backup, restore a file, and the copies kept on this computer."></figure>
+  <p>This file holds your whole portfolio and is not encrypted: keep it somewhere safe. <strong>Restore a file…</strong> puts it back, on this computer or another.</p>
 
-  <h2 id="probleme">Signaler un problème</h2>
-  <p>Dans le menu, cliquez sur <strong>Signaler un problème</strong> et écrivez ce qui s'est passé.</p>
-  <figure><img class="shot" src="/guide/report.png" width="900" height="760" loading="lazy" alt="La fenêtre Signaler un problème : votre texte, ce qui y est joint, et les messageries proposées."></figure>
-  <p>Vous voyez tout ce qui sera joint ; les noms et les montants sont masqués. Rien ne part tout seul : votre messagerie s'ouvre, et c'est vous qui envoyez.</p>
+  <h2 id="problem">Report a problem</h2>
+  <p>In the menu, click <strong>Report a problem</strong> and write what happened.</p>
+  <figure><img class="shot" src="/guide/report.png" width="900" height="760" loading="lazy" alt="The Report a problem window: your text, what is added to it, and the email services offered."></figure>
+  <p>You see all that is added; names and amounts are masked. Nothing leaves by itself: your email opens, and you are the one who sends it.</p>
 
-  <h2 id="mise-a-jour">Une mise à jour s'est mal passée</h2>
-  <div class="note"><p><strong>Ne désinstallez pas Folioneer.</strong> Si vous le faites quand même, ne cochez jamais la case qui propose de supprimer les données de l'application : votre portefeuille et ses copies risquent d'être effacés.</p></div>
+  <h2 id="update">An update went wrong</h2>
+  <div class="note"><p><strong>Do not uninstall Folioneer.</strong> If you do anyway, never tick the box that offers to delete the application data: your portfolio and its copies may be erased.</p></div>
   <ul>
-    <li><strong>L'installation s'est arrêtée, ou Folioneer a disparu</strong> : <a href="/#telecharger">téléchargez-le</a> et lancez l'installation à nouveau. Votre portefeuille n'est pas dans le dossier du programme.</li>
-    <li><strong>La nouvelle version n'a pas pu mettre à jour votre portefeuille</strong> : il est intact. Folioneer remet la version précédente tout seul ; s'il n'y arrive pas, ou avec le paquet .deb, il vous dit laquelle installer.</li>
-    <li><strong>La nouvelle version s'ouvre, mais quelque chose ne va pas</strong> : enregistrez une sauvegarde, puis <a href="/versions.html">installez la version précédente par-dessus</a>. Si elle ne peut plus lire votre portefeuille, elle propose de restaurer la copie faite avant la mise à jour. Ce que vous avez enregistré depuis cette copie n'y sera pas.</li>
+    <li><strong>The installation stopped, or Folioneer is gone</strong>: <a href="/#download">download it</a> and run the installation again. Your portfolio is not in the program's folder.</li>
+    <li><strong>The new version could not update your portfolio</strong>: it is untouched. Folioneer puts the previous version back by itself; if it cannot, or with the .deb package, it says which one to install.</li>
+    <li><strong>The new version opens, but something is wrong</strong>: save a backup, then <a href="/versions.html">install the previous version over it</a>. If it can no longer read your portfolio, it offers to restore the copy made before the update. What you recorded since that copy will not be in it.</li>
   </ul>
-  <p>Dans tous les cas, <a href="#probleme">dites-nous ce qui s'est passé</a>.</p>
+  <p>In every case, <a href="#problem">tell us what happened</a>.</p>
 </main>
 <footer><div class="wrap">
-  <h2 id="mentions">Mentions légales</h2>
-  <p>Ce site est édité à titre non professionnel. Contact : <a href="mailto:contact@folioneer.com">contact@folioneer.com</a>.</p>
-  <p>Hébergeur : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
-  <p>Ce site ne dépose aucun cookie et ne mesure pas votre visite. Les pages, la liste des versions et les fichiers viennent de GitHub, qui reçoit votre adresse IP : <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement">sa politique de confidentialité</a>.</p>
-  <p>Folioneer est un logiciel libre, sous licence AGPL-3.0 ou ultérieure : <a href="https://github.com/folioneer/folioneer">son code source</a>.</p>
+  <h2 id="legal">Legal notices</h2>
+  <p>This site is published on a non-professional basis. Contact: <a href="mailto:contact@folioneer.com">contact@folioneer.com</a>.</p>
+  <p>Host: GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States.</p>
+  <p>This site sets no cookie and does not measure your visit. The pages, the list of versions and the files come from GitHub, which receives your IP address: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">its privacy statement</a>.</p>
+  <p>Folioneer is free software under the AGPL-3.0-or-later licence: <a href="https://github.com/folioneer/folioneer">its source code</a>.</p>
 </div></footer>
 </div>
 </body>

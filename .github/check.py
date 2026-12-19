@@ -7,7 +7,8 @@ Each page (`*.html`) is well formed (a doctype, every tag closed in its order, n
 names its language, its title and its images, and lets the browser run and load only the site's files; every link, image, script and anchor inside the
 site exists; nothing is loaded from another site; and each page is there in every language of
 LANGUAGES, with as many sections, linked to the same page in the others, and in `sitemap.xml`
-when there is one. `404.html` is the exception: GitHub serves that one page for every language.
+when there is one. `404.html` is an exception: GitHub serves that one page for every language. So is a page
+that only leads to another one (`http-equiv="refresh"`), kept at an address the site once had.
 Exit 1: the lines printed are what to fix.
 """
 import re
@@ -18,7 +19,7 @@ from urllib.parse import unquote, urldefrag
 
 ADDRESS = "https://folioneer.com/"
 # Each language and its folder. Another one is a folder here, and its line in each page's language list.
-LANGUAGES = {"fr": "", "en": "en/"}
+LANGUAGES = {"en": "", "fr": "fr/"}
 EVERY_LANGUAGE = "404.html"
 VOID = set("area base br col embed hr img input link meta source track wbr".split())
 LOADED = {("img", "src"), ("script", "src"), ("source", "src"), ("iframe", "src"), ("link", "href"), ("use", "href")}
@@ -33,6 +34,7 @@ class Page(HTMLParser):
         self.targets: list[tuple[str, str, dict]] = []
         self.lang = None
         self.policy = ""
+        self.leads_on = False
         self.tags: list[str] = []
         self.title = ""
         if not text.lstrip().lower().startswith("<!doctype html>"):
@@ -51,6 +53,9 @@ class Page(HTMLParser):
             self.lang = found.get("lang")
         if tag == "meta" and (found.get("http-equiv") or "").lower() == "content-security-policy":
             self.policy = found.get("content") or ""
+        if tag == "meta" and (found.get("http-equiv") or "").lower() == "refresh":
+            self.leads_on = True
+            self.targets.append((tag, (found.get("content") or "").partition("url=")[2], found))
         if tag == "script" and "src" not in found and found.get("type") != "application/ld+json":
             self.say("a script inside the page: its policy refuses it")
         if "style" in found or any(name.startswith("on") for name in found):
@@ -88,7 +93,7 @@ class Page(HTMLParser):
 
 
 def split(name: str) -> tuple[str, str]:
-    """The page's language, and its name there: `en/guide.html` is `guide.html` in `en`."""
+    """The page's language, and its name there: `fr/guide.html` is `guide.html` in `fr`."""
     for language, folder in LANGUAGES.items():
         if folder and name.startswith(folder):
             return language, name.removeprefix(folder)
@@ -135,7 +140,7 @@ def check(root: Path) -> list[str]:
             reached.add(there)
             if anchor and there in ids and anchor not in ids[there]:
                 found.append(f"`{link}`: no `{anchor}` on that page")
-        if name == EVERY_LANGUAGE:
+        if name == EVERY_LANGUAGE or page.leads_on:
             problems += [f"{name}: {problem}" for problem in found]
             continue
         address = ADDRESS + re.sub(r"(^|/)index\.html$", r"\1", name)
