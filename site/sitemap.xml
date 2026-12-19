@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://folioneer.com/</loc></url>
-  <url><loc>https://folioneer.com/en/</loc></url>
+  <url><loc>https://folioneer.com/fr/</loc></url>
   <url><loc>https://folioneer.com/guide.html</loc></url>
-  <url><loc>https://folioneer.com/en/guide.html</loc></url>
+  <url><loc>https://folioneer.com/fr/guide.html</loc></url>
   <url><loc>https://folioneer.com/versions.html</loc></url>
-  <url><loc>https://folioneer.com/en/versions.html</loc></url>
+  <url><loc>https://folioneer.com/fr/versions.html</loc></url>
 </urlset>

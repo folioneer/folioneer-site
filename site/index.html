@@ -1,26 +1,27 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Folioneer — suivi de portefeuille pour Windows et Linux</title>
-<meta name="description" content="Logiciel libre pour suivre vos comptes, vos positions et leur performance, sur votre ordinateur et sans compte à créer. Avec votre agent IA, si vous voulez.">
+<title>Folioneer — portfolio tracker for Windows and Linux</title>
+<meta name="description" content="Free software to track your accounts, your holdings and their performance, on your computer, with no account to create. With your AI agent, if you want.">
 <link rel="canonical" href="https://folioneer.com/">
-<link rel="alternate" hreflang="fr" href="https://folioneer.com/">
-<link rel="alternate" hreflang="en" href="https://folioneer.com/en/">
-<link rel="alternate" hreflang="x-default" href="https://folioneer.com/en/">
+<link rel="alternate" hreflang="fr" href="https://folioneer.com/fr/">
+<link rel="alternate" hreflang="en" href="https://folioneer.com/">
+<link rel="alternate" hreflang="x-default" href="https://folioneer.com/">
+<script src="/language.js"></script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Folioneer">
-<meta property="og:locale" content="fr_FR">
+<meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://folioneer.com/">
-<meta property="og:title" content="Folioneer — suivi de portefeuille pour Windows et Linux">
-<meta property="og:description" content="Logiciel libre pour suivre vos comptes, vos positions et leur performance, sur votre ordinateur et sans compte à créer. Avec votre agent IA, si vous voulez.">
-<meta property="og:image" content="https://folioneer.com/share-fr.png">
+<meta property="og:title" content="Folioneer — portfolio tracker for Windows and Linux">
+<meta property="og:description" content="Free software to track your accounts, your holdings and their performance, on your computer, with no account to create. With your AI agent, if you want.">
+<meta property="og:image" content="https://folioneer.com/share-en.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="La maison de Folioneer et la phrase : Suivez votre portefeuille sur votre ordinateur.">
+<meta property="og:image:alt" content="Folioneer's house and the sentence: Track your portfolio on your computer.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/icon.png">
 <link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
@@ -33,7 +34,7 @@
   "@type": "SoftwareApplication",
   "name": "Folioneer",
   "url": "https://folioneer.com/",
-  "description": "Logiciel libre pour suivre vos comptes, vos positions et leur performance, sur votre ordinateur et sans compte à créer. Avec votre agent IA, si vous voulez.",
+  "description": "Free software to track your accounts, your holdings and their performance, on your computer, with no account to create. With your AI agent, if you want.",
   "image": "https://folioneer.com/icon.png",
   "applicationCategory": "FinanceApplication",
   "operatingSystem": "Windows 10, Windows 11, Linux",
@@ -48,205 +49,205 @@
 </head>
 <body class="shell">
 <aside class="rail" id="menu">
-  <div class="rail-top"><button class="toggle" aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu" data-open="Ouvrir le menu" data-close="Replier le menu"><svg class="menu" aria-hidden="true"><use href="/icons.svg#menu"></use></svg><svg class="close" aria-hidden="true"><use href="/icons.svg#x"></use></svg></button></div>
-  <nav aria-label="Le site">
-    <a class="item" href="/" aria-current="page" title="Accueil"><svg aria-hidden="true"><use href="/icons.svg#house"></use></svg><span>Accueil</span></a>
-    <a class="item" href="/#telecharger" title="Télécharger"><svg aria-hidden="true"><use href="/icons.svg#download"></use></svg><span>Télécharger</span></a>
-    <a class="item" href="/guide.html" title="Guide de démarrage"><svg aria-hidden="true"><use href="/icons.svg#book-open"></use></svg><span>Guide de démarrage</span></a>
-    <a class="item" href="/versions.html" title="Versions précédentes"><svg aria-hidden="true"><use href="/icons.svg#history"></use></svg><span>Versions précédentes</span></a>
-    <a class="item" href="https://github.com/folioneer/folioneer" title="Code source sur GitHub"><svg class="fill" aria-hidden="true"><use href="/icons.svg#github"></use></svg><span>Code source sur GitHub</span></a>
+  <div class="rail-top"><button class="toggle" aria-controls="menu" aria-expanded="false" aria-label="Open the menu" data-open="Open the menu" data-close="Collapse the menu"><svg class="menu" aria-hidden="true"><use href="/icons.svg#menu"></use></svg><svg class="close" aria-hidden="true"><use href="/icons.svg#x"></use></svg></button></div>
+  <nav aria-label="The site">
+    <a class="item" href="/" aria-current="page" title="Home"><svg aria-hidden="true"><use href="/icons.svg#house"></use></svg><span>Home</span></a>
+    <a class="item" href="/#download" title="Download"><svg aria-hidden="true"><use href="/icons.svg#download"></use></svg><span>Download</span></a>
+    <a class="item" href="/guide.html" title="Getting-started guide"><svg aria-hidden="true"><use href="/icons.svg#book-open"></use></svg><span>Getting-started guide</span></a>
+    <a class="item" href="/versions.html" title="Previous versions"><svg aria-hidden="true"><use href="/icons.svg#history"></use></svg><span>Previous versions</span></a>
+    <a class="item" href="https://github.com/folioneer/folioneer" title="Source code on GitHub"><svg class="fill" aria-hidden="true"><use href="/icons.svg#github"></use></svg><span>Source code on GitHub</span></a>
   </nav>
-  <nav aria-label="Aide">
-    <a class="item" href="/#avis" title="Signaler un problème"><svg aria-hidden="true"><use href="/icons.svg#message-square-warning"></use></svg><span>Signaler un problème</span></a>
+  <nav aria-label="Help">
+    <a class="item" href="/#feedback" title="Report a problem"><svg aria-hidden="true"><use href="/icons.svg#message-square-warning"></use></svg><span>Report a problem</span></a>
   </nav>
 </aside>
 <div class="shade"></div>
 <div>
 <header class="bar">
-  <button class="toggle" aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu" data-open="Ouvrir le menu" data-close="Replier le menu"><svg class="menu" aria-hidden="true"><use href="/icons.svg#menu"></use></svg></button><a href="/"><img src="/icon-light.png" width="128" height="128" alt="">Folioneer</a>
+  <button class="toggle" aria-controls="menu" aria-expanded="false" aria-label="Open the menu" data-open="Open the menu" data-close="Collapse the menu"><svg class="menu" aria-hidden="true"><use href="/icons.svg#menu"></use></svg></button><a href="/"><img src="/icon-light.png" width="128" height="128" alt="">Folioneer</a>
   <details class="lang">
-    <summary aria-label="FR, Français : changer de langue"><svg class="flag" aria-hidden="true"><use href="/icons.svg#flag-fr"></use></svg><span class="long">Français</span><span class="short">FR</span><svg aria-hidden="true"><use href="/icons.svg#chevron-down"></use></svg></summary>
+    <summary aria-label="EN, English: change language"><svg class="flag" aria-hidden="true"><use href="/icons.svg#flag-en"></use></svg><span class="long">English</span><span class="short">EN</span><svg aria-hidden="true"><use href="/icons.svg#chevron-down"></use></svg></summary>
     <ul>
-      <li><a href="/" lang="fr" hreflang="fr" aria-current="true"><svg class="flag" aria-hidden="true"><use href="/icons.svg#flag-fr"></use></svg><span>Français</span><svg aria-hidden="true"><use href="/icons.svg#check"></use></svg></a></li>
-      <li><a href="/en/" lang="en" hreflang="en"><svg class="flag" aria-hidden="true"><use href="/icons.svg#flag-en"></use></svg><span>English</span></a></li>
+      <li><a href="/fr/" lang="fr" hreflang="fr"><svg class="flag" aria-hidden="true"><use href="/icons.svg#flag-fr"></use></svg><span>Français</span></a></li>
+      <li><a href="/" lang="en" hreflang="en" aria-current="true"><svg class="flag" aria-hidden="true"><use href="/icons.svg#flag-en"></use></svg><span>English</span><svg aria-hidden="true"><use href="/icons.svg#check"></use></svg></a></li>
     </ul>
   </details>
 </header>
 <main>
-<section class="part hero" id="top" data-name="Présentation">
+<section class="part hero" id="top" data-name="Overview">
   <span class="mark" aria-hidden="true">Folioneer</span>
   <div class="wrap two">
     <div>
-      <p class="chip">Version alpha · Windows et Linux</p>
-      <h1>Suivez votre portefeuille sur votre ordinateur</h1>
-      <p class="lead">Vos comptes, vos positions, leur prix de revient et leur performance. Vos données sont enregistrées sur votre ordinateur, sans compte à créer.</p>
-      <p class="act"><a class="cta big" id="get" href="#telecharger" data-windows="Télécharger pour Windows" data-deb="Télécharger pour Linux"><svg aria-hidden="true"><use href="/icons.svg#download"></use></svg><span><b>Choisir une version</b><small>Pour un ordinateur Windows ou Linux</small></span></a><a href="#telecharger">Autres systèmes</a></p>
-      <p class="small">Logiciel libre. Il n'y a pas encore de version pour macOS.</p>
+      <p class="chip">Alpha version · Windows and Linux</p>
+      <h1>Track your portfolio on your computer</h1>
+      <p class="lead">Your accounts, your holdings, their cost basis and their performance. Your data is stored on your computer, with no account to create.</p>
+      <p class="act"><a class="cta big" id="get" href="#download" data-windows="Download for Windows" data-deb="Download for Linux"><svg aria-hidden="true"><use href="/icons.svg#download"></use></svg><span><b>Choose a version</b><small>For a Windows or Linux computer</small></span></a><a href="#download">Other systems</a></p>
+      <p class="small">Free software. There is no macOS version yet.</p>
     </div>
-    <div class="scene" role="img" aria-label="Folioneer : la liste des comptes de la démo, avec leur valeur, leur plus-value latente et leur performance, et le graphique de la valeur dans le temps.">
+    <div class="scene" role="img" aria-label="Folioneer: the demo's list of accounts, with their value, their unrealized gain and their performance, and the chart of the value over time.">
       <div class="app">
-        <div class="app-rail"><b><img src="/icon.png" alt="">Folioneer</b><span class="on"><svg aria-hidden="true"><use href="/icons.svg#wallet"></use></svg>Comptes</span><span><svg aria-hidden="true"><use href="/icons.svg#chart-pie"></use></svg>Actifs</span><span><svg aria-hidden="true"><use href="/icons.svg#tag"></use></svg>Catégories</span><span><svg aria-hidden="true"><use href="/icons.svg#arrow-left-right"></use></svg>Taux de change</span><span><svg aria-hidden="true"><use href="/icons.svg#info"></use></svg>À propos</span><span><svg aria-hidden="true"><use href="/icons.svg#settings"></use></svg>Paramètres</span></div>
+        <div class="app-rail"><b><img src="/icon.png" alt="">Folioneer</b><span class="on"><svg aria-hidden="true"><use href="/icons.svg#wallet"></use></svg>Accounts</span><span><svg aria-hidden="true"><use href="/icons.svg#chart-pie"></use></svg>Assets</span><span><svg aria-hidden="true"><use href="/icons.svg#tag"></use></svg>Categories</span><span><svg aria-hidden="true"><use href="/icons.svg#arrow-left-right"></use></svg>Currency Rates</span><span><svg aria-hidden="true"><use href="/icons.svg#info"></use></svg>About</span><span><svg aria-hidden="true"><use href="/icons.svg#settings"></use></svg>Settings</span></div>
         <div>
-          <div class="app-bar">Comptes</div>
-          <div class="app-demo"><svg aria-hidden="true"><use href="/icons.svg#eye"></use></svg><span><b>Démo</b> — un portefeuille inventé</span><span class="leave"><svg aria-hidden="true"><use href="/icons.svg#log-out"></use></svg>Quitter la démo</span></div>
+          <div class="app-bar">Accounts</div>
+          <div class="app-demo"><svg aria-hidden="true"><use href="/icons.svg#eye"></use></svg><span><b>Demo</b> — an invented portfolio</span><span class="leave"><svg aria-hidden="true"><use href="/icons.svg#log-out"></use></svg>Leave the demo</span></div>
           <div class="app-body">
-            <div class="app-search"><svg aria-hidden="true"><use href="/icons.svg#search"></use></svg>Rechercher un compte...</div>
-            <div class="row head"><span>Nom</span><span>Valeur globale</span><span>P&amp;L latent</span><span>Perf. YTD</span></div>
-            <div class="row"><b>Assurance vie</b><span><b>35 000,00</b> <small>EUR</small></span><em>1 240,00</em><em>+2,60 %</em></div>
-            <div class="row"><b>PEA</b><span><b>48 210,40</b> <small>EUR</small></span><em>6 930,15</em><em>+8,40 %</em></div>
-            <div class="row"><b>Compte-titres</b><span><b>21 540,00</b> <small>EUR</small></span><em>2 115,60</em><em>+5,10 %</em></div>
-            <div class="row"><b>Total</b><span><b>104 750,40</b> <small>EUR</small></span><em><b>10 285,75</b></em><span></span></div>
+            <div class="app-search"><svg aria-hidden="true"><use href="/icons.svg#search"></use></svg>Search accounts...</div>
+            <div class="row head"><span>Name</span><span>Global Value</span><span>Unrealized</span><span>YTD</span></div>
+            <div class="row"><b>Life insurance</b><span><b>35,000.00</b> <small>EUR</small></span><em>1,240.00</em><em>+2.60%</em></div>
+            <div class="row"><b>PEA</b><span><b>48,210.40</b> <small>EUR</small></span><em>6,930.15</em><em>+8.40%</em></div>
+            <div class="row"><b>Securities</b><span><b>21,540.00</b> <small>EUR</small></span><em>2,115.60</em><em>+5.10%</em></div>
+            <div class="row"><b>Total</b><span><b>104,750.40</b> <small>EUR</small></span><em><b>10,285.75</b></em><span></span></div>
           </div>
         </div>
       </div>
-      <div class="float"><b>Valeur dans le temps</b><svg aria-hidden="true"><use href="/icons.svg#chart"></use></svg></div>
+      <div class="float"><b>Value over time</b><svg aria-hidden="true"><use href="/icons.svg#chart"></use></svg></div>
     </div>
   </div>
-  <a class="next" href="#accounts" aria-label="Aller à : Vos comptes" title="Vos comptes"><svg aria-hidden="true"><use href="/icons.svg#chevron-down"></use></svg></a>
+  <a class="next" href="#accounts" aria-label="Go to: Your accounts" title="Your accounts"><svg aria-hidden="true"><use href="/icons.svg#chevron-down"></use></svg></a>
 </section>
 
-<section class="part" id="accounts" data-name="Vos comptes">
+<section class="part" id="accounts" data-name="Your accounts">
   <div class="wrap">
-    <h2>Vos comptes, enfin au clair</h2>
+    <h2>Your accounts, clear at last</h2>
     <div class="cards">
     <article>
-      <h3>Aucun compte à créer, rien à héberger</h3>
-      <p>Vos données sont enregistrées sur votre ordinateur.</p>
+      <h3>No account to create, nothing to host</h3>
+      <p>Your data is stored on your computer.</p>
       <div class="ui backup" aria-hidden="true">
-        <b class="cap">Sauvegarde</b>
-        <div class="btns"><span class="b1"><svg aria-hidden="true"><use href="/icons.svg#save"></use></svg>Enregistrer une sauvegarde…</span><span class="b2"><svg aria-hidden="true"><use href="/icons.svg#folder-open"></use></svg>Restaurer un fichier…</span></div>
-        <div class="copy"><span><b>Copie du 14 décembre</b><small>Faite avant la mise à jour</small></span><span class="b2">Restaurer…</span></div>
+        <b class="cap">Backup</b>
+        <div class="btns"><span class="b1"><svg aria-hidden="true"><use href="/icons.svg#save"></use></svg>Save a backup…</span><span class="b2"><svg aria-hidden="true"><use href="/icons.svg#folder-open"></use></svg>Restore a file…</span></div>
+        <div class="copy"><span><b>Copy of 14 December</b><small>Made before the update</small></span><span class="b2">Restore…</span></div>
       </div>
     </article>
     <article>
-      <h3>Tous vos comptes au même endroit</h3>
-      <p>PEA, compte-titres, assurance vie, pour toute la famille.</p>
+      <h3>All your accounts in one place</h3>
+      <p>Securities, life insurance, French PEA, for the whole family.</p>
       <div class="ui holders" aria-hidden="true">
-        <div class="row head"><span>Nom</span><span>Enveloppe</span><span>Titulaire</span></div>
-        <div class="row"><b>PEA de Claire</b><span>PEA</span><span>Claire</span></div>
-        <div class="row"><b>Retraite</b><span>Assurance vie</span><span>Claire</span></div>
-        <div class="row"><b>Compte commun</b><span>Compte-titres</span><span>Claire et Paul</span></div>
+        <div class="row head"><span>Name</span><span>Wrapper</span><span>Holder</span></div>
+        <div class="row"><b>Claire's PEA</b><span>PEA</span><span>Claire</span></div>
+        <div class="row"><b>Retirement</b><span>Life insurance</span><span>Claire</span></div>
+        <div class="row"><b>Joint account</b><span>Securities</span><span>Claire and Paul</span></div>
       </div>
     </article>
     <article>
-      <h3>Importez vos opérations</h3>
-      <p>Partez de l'export CSV de votre courtier, et vérifiez avant.</p>
+      <h3>Import your operations</h3>
+      <p>Start from your broker's CSV export, and check it first.</p>
       <div class="ui import" aria-hidden="true">
-        <div class="row"><span><i class="ok">Prêt</i></span><span>Achat</span><span>Demo World ETF</span><span>1 804,90 €</span></div>
-        <div class="row"><span><i>Déjà enregistré</i></span><span>Dépôt</span><span>—</span><span>2 000,00 €</span></div>
-        <div class="row"><span><i class="ask">Actif inconnu</i></span><span>Achat</span><span>Société Exemple</span><span>420,00 €</span></div>
+        <div class="row"><span><i class="ok">Ready</i></span><span>Purchase</span><span>Demo World ETF</span><span>€1,804.90</span></div>
+        <div class="row"><span><i>Already recorded</i></span><span>Deposit</span><span>—</span><span>€2,000.00</span></div>
+        <div class="row"><span><i class="ask">Unknown asset</i></span><span>Purchase</span><span>Example Company</span><span>€420.00</span></div>
       </div>
     </article>
     <article>
-      <h3>Voyez ce que vous avez vraiment gagné</h3>
-      <p>Prix de revient et performance, calculés à partir de vos opérations.</p>
+      <h3>See what you really earned</h3>
+      <p>Cost basis and performance, worked out from your operations.</p>
       <div class="ui gains" aria-hidden="true">
-        <div class="row head"><span>Période</span><span>Entrée/sortie</span><span>Valeur finale</span><span>Gain de la période</span></div>
-        <div class="row"><b>Décembre</b><span>800,00</span><span>104 750,40</span><em>+1 340,40 <small>+1,3 %</small></em></div>
-        <div class="row"><b>Novembre</b><span>800,00</span><span>102 610,00</span><em>+920,00 <small>+0,9 %</small></em></div>
-        <div class="row"><b>Octobre</b><span>800,00</span><span>100 890,00</span><em class="down">−1 480,00 <small>−1,5 %</small></em></div>
+        <div class="row head"><span>Period</span><span>In/Out</span><span>End Value</span><span>Gain for the period</span></div>
+        <div class="row"><b>December</b><span>800.00</span><span>104,750.40</span><em>+1,340.40 <small>+1.3%</small></em></div>
+        <div class="row"><b>November</b><span>800.00</span><span>102,610.00</span><em>+920.00 <small>+0.9%</small></em></div>
+        <div class="row"><b>October</b><span>800.00</span><span>100,890.00</span><em class="down">−1,480.00 <small>−1.5%</small></em></div>
       </div>
     </article>
     </div>
   </div>
-  <a class="next" href="#agent" aria-label="Aller à : Agent IA" title="Agent IA"><svg aria-hidden="true"><use href="/icons.svg#chevron-down"></use></svg></a>
+  <a class="next" href="#agent" aria-label="Go to: AI agent" title="AI agent"><svg aria-hidden="true"><use href="/icons.svg#chevron-down"></use></svg></a>
 </section>
 
-<section class="part agent" id="agent" data-name="Agent IA">
+<section class="part agent" id="agent" data-name="AI agent">
   <div class="wrap two">
     <div>
-      <p class="chip">Agent IA · protocole MCP</p>
-      <h2>Votre agent IA tient vos comptes avec vous</h2>
-      <p class="lead">Donnez-lui un avis d'opéré ou un relevé : il enregistre les opérations dans Folioneer. Posez-lui une question : il répond avec vos vrais chiffres.</p>
+      <p class="chip">AI agent · MCP protocol</p>
+      <h2>Your AI agent keeps your accounts with you</h2>
+      <p class="lead">Give it a trade confirmation or a statement: it records the operations in Folioneer. Ask it a question: it answers with your real figures.</p>
       <ul>
-        <li><svg aria-hidden="true"><use href="/icons.svg#check"></use></svg><span>Vous l'autorisez à chaque session, et le déconnectez quand vous voulez.</span></li>
-        <li><svg aria-hidden="true"><use href="/icons.svg#check"></use></svg><span>Ce qu'il enregistre est marqué à son nom.</span></li>
-        <li><svg aria-hidden="true"><use href="/icons.svg#check"></use></svg><span>Avant de modifier une transaction que vous avez saisie, il vous le demande.</span></li>
+        <li><svg aria-hidden="true"><use href="/icons.svg#check"></use></svg><span>You allow it for each session, and disconnect it whenever you want.</span></li>
+        <li><svg aria-hidden="true"><use href="/icons.svg#check"></use></svg><span>What it records is marked with its name.</span></li>
+        <li><svg aria-hidden="true"><use href="/icons.svg#check"></use></svg><span>Before changing a transaction you typed, it asks you.</span></li>
       </ul>
-      <p class="small">Fonctionne avec Claude Desktop et Claude Code. Facultatif, et désactivé au départ : ce que l'agent lit est transmis au service d'IA que vous utilisez.</p>
+      <p class="small">Works with Claude Desktop and Claude Code. Optional, and off at first: what the agent reads is sent to the AI service you use.</p>
     </div>
-    <div class="talk" role="img" aria-label="Exemple : on demande à Claude d'enregistrer un avis d'opéré dans le PEA. Folioneer demande l'autorisation de le connecter, puis affiche l'achat enregistré.">
-      <p class="me">Voici l'avis d'opéré de mon courtier. Enregistre-le dans mon PEA.</p>
+    <div class="talk" role="img" aria-label="Example: Claude is asked to record a trade confirmation in the PEA. Folioneer asks for permission to connect it, then shows the purchase recorded.">
+      <p class="me">Here is my broker's trade confirmation. Record it in my PEA.</p>
       <div class="ui allow">
-        <b>Un agent IA demande à se connecter</b>
-        <dl><dt>Agent IA</dt><dd>Claude Desktop</dd><dt>Lancé par</dt><dd>claire, sur cet ordinateur</dd></dl>
-        <p>Avant de modifier une transaction que vous avez saisie, il vous le demande.</p>
-        <div class="btns"><span class="b2">Autoriser pour cette session</span><span class="b1">Refuser</span></div>
+        <b>An AI agent asks to connect</b>
+        <dl><dt>AI agent</dt><dd>Claude Desktop</dd><dt>Started by</dt><dd>claire, on this computer</dd></dl>
+        <p>Before changing a transaction you typed, it asks you.</p>
+        <div class="btns"><span class="b2">Allow for this session</span><span class="b1">Refuse</span></div>
       </div>
-      <p class="bot">C'est fait : achat de 10 Demo World ETF à 90,20 € dans votre PEA, le 14 décembre.</p>
-      <p class="toast"><svg aria-hidden="true"><use href="/icons.svg#bot"></use></svg><span>Claude a enregistré : Achat · Demo World ETF · 14/12/2026</span></p>
+      <p class="bot">Done: purchase of 10 Demo World ETF at €90.20 in your PEA, on 14 December.</p>
+      <p class="toast"><svg aria-hidden="true"><use href="/icons.svg#bot"></use></svg><span>Claude recorded: Purchase · Demo World ETF · 14/12/2026</span></p>
     </div>
   </div>
-  <a class="next" href="#telecharger" aria-label="Aller à : Installer" title="Installer"><svg aria-hidden="true"><use href="/icons.svg#chevron-down"></use></svg></a>
+  <a class="next" href="#download" aria-label="Go to: Install" title="Install"><svg aria-hidden="true"><use href="/icons.svg#chevron-down"></use></svg></a>
 </section>
 
-<section class="part install" id="telecharger" data-name="Installer">
+<section class="part install" id="download" data-name="Install">
   <div class="wrap">
-  <h2>Installer Folioneer</h2>
-  <div class="tabs" role="tablist" aria-label="Votre système" hidden>
+  <h2>Install Folioneer</h2>
+  <div class="tabs" role="tablist" aria-label="Your system" hidden>
     <button role="tab" id="tab-windows" aria-controls="windows">Windows</button>
     <button role="tab" id="tab-linux" aria-controls="linux">Ubuntu, Debian</button>
-    <button role="tab" id="tab-appimage" aria-controls="appimage">Autre Linux</button>
+    <button role="tab" id="tab-appimage" aria-controls="appimage">Other Linux</button>
   </div>
   <div class="panels">
   <div class="panel" role="tabpanel" id="windows" aria-labelledby="tab-windows">
   <h3>Windows</h3>
-  <p class="get"><a class="cta" data-download="windows" href="https://github.com/folioneer/folioneer/releases/latest"><svg aria-hidden="true"><use href="/icons.svg#download"></use></svg><span>Télécharger pour Windows</span></a> <span class="small" data-about="windows">La dernière version</span></p>
-  <p class="small">Windows 10 ou 11, 64 bits.</p>
+  <p class="get"><a class="cta" data-download="windows" href="https://github.com/folioneer/folioneer/releases/latest"><svg aria-hidden="true"><use href="/icons.svg#download"></use></svg><span>Download for Windows</span></a> <span class="small" data-about="windows">The latest version</span></p>
+  <p class="small">Windows 10 or 11, 64-bit.</p>
   <ol>
-    <li>Ouvrez le fichier téléchargé.</li>
-    <li>Windows affiche « Windows a protégé votre ordinateur » : il ne connaît pas encore Folioneer, dont l'installateur n'est pas signé. Cliquez sur <strong>Informations complémentaires</strong>, puis sur <strong>Exécuter quand même</strong>.</li>
-    <li>Suivez l'installateur, puis ouvrez Folioneer depuis le menu Démarrer.</li>
+    <li>Open the file you downloaded.</li>
+    <li>Windows shows “Windows protected your PC”: it does not know Folioneer yet, and its installer is not signed. Click <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
+    <li>Follow the installer, then open Folioneer from the Start menu.</li>
   </ol>
   <figure>
-    <div class="steps" role="img" aria-label="L'avertissement de Windows : d'abord le lien Informations complémentaires, puis le bouton Exécuter quand même.">
-      <div class="warning"><b>Windows a protégé votre ordinateur</b><p>Microsoft Defender SmartScreen a empêché le démarrage d'une application non reconnue.</p><p><u>Informations complémentaires</u></p><div><span>Ne pas exécuter</span></div></div>
-      <div class="warning"><b>Windows a protégé votre ordinateur</b><p>Application : Folioneer_x64-setup.exe<br>Éditeur : Éditeur inconnu</p><div><i>Exécuter quand même</i><span>Ne pas exécuter</span></div></div>
+    <div class="steps" role="img" aria-label="The Windows warning: first the More info link, then the Run anyway button.">
+      <div class="warning"><b>Windows protected your PC</b><p>Microsoft Defender SmartScreen prevented an unrecognized app from starting.</p><p><u>More info</u></p><div><span>Don't run</span></div></div>
+      <div class="warning"><b>Windows protected your PC</b><p>App: Folioneer_x64-setup.exe<br>Publisher: Unknown publisher</p><div><i>Run anyway</i><span>Don't run</span></div></div>
     </div>
-    <figcaption>Illustration : les deux étapes de l'avertissement. Ne le passez que pour un fichier téléchargé depuis cette page.</figcaption>
+    <figcaption>Illustration: the warning's two steps. Pass it only for a file downloaded from this page.</figcaption>
   </figure>
   </div>
   <div class="panel" role="tabpanel" id="linux" aria-labelledby="tab-linux">
   <h3>Ubuntu, Debian</h3>
-  <p class="get"><a class="cta" data-download="deb" href="https://github.com/folioneer/folioneer/releases/latest"><svg aria-hidden="true"><use href="/icons.svg#download"></use></svg><span>Télécharger le paquet .deb</span></a> <span class="small" data-about="deb">La dernière version</span></p>
-  <p class="small">Ubuntu 24.04 ou une distribution aussi récente.</p>
-  <p>Ouvrez un terminal dans le dossier du fichier téléchargé, puis :</p>
+  <p class="get"><a class="cta" data-download="deb" href="https://github.com/folioneer/folioneer/releases/latest"><svg aria-hidden="true"><use href="/icons.svg#download"></use></svg><span>Download the .deb package</span></a> <span class="small" data-about="deb">The latest version</span></p>
+  <p class="small">Ubuntu 24.04 or a distribution as recent.</p>
+  <p>Open a terminal in the folder of the file you downloaded, then:</p>
   <p><code>sudo apt install ./<span data-file="deb">Folioneer_*_amd64.deb</span></code></p>
-  <p>Folioneer apparaît ensuite parmi vos applications.</p>
+  <p>Folioneer is then among your applications.</p>
   </div>
   <div class="panel" role="tabpanel" id="appimage" aria-labelledby="tab-appimage">
-  <h3>Autre Linux</h3>
-  <p class="get"><a class="cta" data-download="appimage" href="https://github.com/folioneer/folioneer/releases/latest"><svg aria-hidden="true"><use href="/icons.svg#download"></use></svg><span>Télécharger l'AppImage</span></a> <span class="small" data-about="appimage">La dernière version</span></p>
-  <p class="small">Une distribution aussi récente qu'Ubuntu 24.04.</p>
-  <p>Rien ne s'installe. Autorisez le fichier à s'exécuter (clic droit › Propriétés › Exécuter comme un programme), puis ouvrez-le. Dans un terminal :</p>
+  <h3>Other Linux</h3>
+  <p class="get"><a class="cta" data-download="appimage" href="https://github.com/folioneer/folioneer/releases/latest"><svg aria-hidden="true"><use href="/icons.svg#download"></use></svg><span>Download the AppImage</span></a> <span class="small" data-about="appimage">The latest version</span></p>
+  <p class="small">A distribution as recent as Ubuntu 24.04.</p>
+  <p>Nothing is installed. Allow the file to run (right click › Properties › Executable as Program), then open it. In a terminal:</p>
   <p><code>chmod +x <span data-file="appimage">Folioneer_*_amd64.AppImage</span> &amp;&amp; ./<span data-file="appimage">Folioneer_*_amd64.AppImage</span></code></p>
   </div>
   </div>
-  <div class="note"><p><strong>C'est une version alpha</strong>, pour l'essayer tôt : elle peut contenir des erreurs. Enregistrez une sauvegarde (Paramètres › Vos données) avant d'y saisir un vrai historique, puis régulièrement.</p></div>
+  <div class="note"><p><strong>This is an alpha version</strong>, to try it early: it may contain mistakes. Save a backup (Settings › Your data) before you enter a real history, then regularly.</p></div>
   </div>
-  <a class="next" href="#more" aria-label="Aller à : Aller plus loin" title="Aller plus loin"><svg aria-hidden="true"><use href="/icons.svg#chevron-down"></use></svg></a>
+  <a class="next" href="#more" aria-label="Go to: Go further" title="Go further"><svg aria-hidden="true"><use href="/icons.svg#chevron-down"></use></svg></a>
 </section>
 
-<section class="part" id="more" data-name="Aller plus loin">
+<section class="part" id="more" data-name="Go further">
   <div class="wrap">
-    <h2>Aller plus loin</h2>
+    <h2>Go further</h2>
     <div class="ends">
-      <a href="/guide.html"><span class="disc"><svg aria-hidden="true"><use href="/icons.svg#book-open"></use></svg></span><h3>Le guide de démarrage</h3><p>Vos premières positions, les prix, une sauvegarde.</p><svg aria-hidden="true"><use href="/icons.svg#arrow-right"></use></svg></a>
-      <a href="/versions.html" id="precedentes"><span class="disc"><svg aria-hidden="true"><use href="/icons.svg#history"></use></svg></span><h3>Les versions précédentes</h3><p>Une nouvelle version vous pose problème ? Revenez à la précédente.</p><svg aria-hidden="true"><use href="/icons.svg#arrow-right"></use></svg></a>
-      <a href="mailto:contact@folioneer.com" id="avis"><span class="disc"><svg aria-hidden="true"><use href="/icons.svg#message-square-warning"></use></svg></span><h3>Votre avis</h3><p>Un problème, une question, une idée : contact@folioneer.com</p><svg aria-hidden="true"><use href="/icons.svg#arrow-right"></use></svg></a>
+      <a href="/guide.html"><span class="disc"><svg aria-hidden="true"><use href="/icons.svg#book-open"></use></svg></span><h3>The getting-started guide</h3><p>Your first positions, prices, a backup.</p><svg aria-hidden="true"><use href="/icons.svg#arrow-right"></use></svg></a>
+      <a href="/versions.html" id="previous"><span class="disc"><svg aria-hidden="true"><use href="/icons.svg#history"></use></svg></span><h3>Previous versions</h3><p>A new version causes you trouble? Go back to the previous one.</p><svg aria-hidden="true"><use href="/icons.svg#arrow-right"></use></svg></a>
+      <a href="mailto:contact@folioneer.com" id="feedback"><span class="disc"><svg aria-hidden="true"><use href="/icons.svg#message-square-warning"></use></svg></span><h3>Your opinion</h3><p>A problem, a question, an idea: contact@folioneer.com</p><svg aria-hidden="true"><use href="/icons.svg#arrow-right"></use></svg></a>
     </div>
   </div>
-  <a class="next" href="#top" aria-label="Revenir en haut" title="Revenir en haut"><svg aria-hidden="true"><use href="/icons.svg#chevron-up"></use></svg></a>
+  <a class="next" href="#top" aria-label="Back to the top" title="Back to the top"><svg aria-hidden="true"><use href="/icons.svg#chevron-up"></use></svg></a>
 </section>
 </main>
 <footer><div class="wrap">
-  <h2 id="mentions">Mentions légales</h2>
-  <p>Ce site est édité à titre non professionnel. Contact : <a href="mailto:contact@folioneer.com">contact@folioneer.com</a>.</p>
-  <p>Hébergeur : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
-  <p>Ce site ne dépose aucun cookie et ne mesure pas votre visite. Les pages, la liste des versions et les fichiers viennent de GitHub, qui reçoit votre adresse IP : <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement">sa politique de confidentialité</a>.</p>
-  <p>Folioneer est un logiciel libre, sous licence AGPL-3.0 ou ultérieure : <a href="https://github.com/folioneer/folioneer">son code source</a>.</p>
+  <h2 id="legal">Legal notices</h2>
+  <p>This site is published on a non-professional basis. Contact: <a href="mailto:contact@folioneer.com">contact@folioneer.com</a>.</p>
+  <p>Host: GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States.</p>
+  <p>This site sets no cookie and does not measure your visit. The pages, the list of versions and the files come from GitHub, which receives your IP address: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">its privacy statement</a>.</p>
+  <p>Folioneer is free software under the AGPL-3.0-or-later licence: <a href="https://github.com/folioneer/folioneer">its source code</a>.</p>
 </div></footer>
 </div>
-<nav class="parts" aria-label="Parties de la page" hidden><button aria-label="Partie précédente"><svg aria-hidden="true"><use href="/icons.svg#chevron-up"></use></svg></button><div class="dots"></div><button aria-label="Partie suivante"><svg aria-hidden="true"><use href="/icons.svg#chevron-down"></use></svg></button></nav>
+<nav class="parts" aria-label="Parts of the page" hidden><button aria-label="Previous part"><svg aria-hidden="true"><use href="/icons.svg#chevron-up"></use></svg></button><div class="dots"></div><button aria-label="Next part"><svg aria-hidden="true"><use href="/icons.svg#chevron-down"></use></svg></button></nav>
 </body>
 </html>
