@@ -1,7 +1,7 @@
 // Points the buttons at the latest version's files, and lists the versions before it.
 // Without it (no script, or GitHub out of reach) every link opens the page of the versions.
 const RELEASES = "https://api.github.com/repos/folioneer/folioneer/releases?per_page=100";
-const KINDS = { windows: /_x64-setup\.exe$/, appimage: /\.AppImage$/, deb: /_amd64\.deb$/ };
+const KINDS = { windows: /_x64-setup\.exe$/, appimage: /\.AppImage$/, deb: /_amd64\.deb$/, mcpb: /\.mcpb$/ };
 const PREVIOUS_SHOWN = 5;
 
 const language = document.documentElement.lang;

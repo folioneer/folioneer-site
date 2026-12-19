@@ -5,6 +5,7 @@ The download page of [Folioneer](https://github.com/folioneer/folioneer), publis
 Its issues are filed in [folioneer/folioneer](https://github.com/folioneer/folioneer/issues), on the Folioneer board; a pull request here names its issue in full (`Refs folioneer/folioneer#1029`).
 
 - A wording changes in both languages.
+- Plain language: short sentences, one idea each, everyday words, the same word for the same thing, and the words the application shows. Each language reads as if written in it, not translated.
 - A page at the root is in English, and `language.js` leads a browser in another language of the site to the same page there. The pages of the other languages never redirect. `en/` only leads to the root: the application opens these addresses.
 - `downloads.js` reads the latest version and the ones before it from the releases; nothing here names a version.
 - The legal notices follow article 1er-1 II of the French law n° 2004-575: the publisher is not professional and stays anonymous, the host is named.
